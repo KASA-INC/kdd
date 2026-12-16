@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Idrettdesign</title>
-<meta name="claude:search" content="Nettside for en sportsdesigner som lager visuelle identiteter for idrettslag, e-sportlag, utøvere, fanklubber og arrangementer. Siden viser tjenester, målgrupper, et klubbcase, arbeidsprosess, pakker, spørsmål og svar og et kontaktskjema. Mørkt toppfelt med treningsfoto, krem og grønne felt, kraftig bred typografi.">
+<meta name="claude:search" content="Nettside for en sportsdesigner som lager visuelle identiteter for idrettslag, e-sportlag, utøvere, fanklubber og arrangementer. Siden viser tjenester, målgrupper, et klubbcase, arbeidsprosess, pakker, spørsmål og svar og et kontaktskjema. Mørkeblått toppfelt med treningsfoto, røde og blå aksenter og ferskenkremfelt, kraftig bred typografi.">
 <meta name="description" content="Klubbmerker, visuelle profiler, drakter og kampdagsgrafikk for idrettslag, e-sportlag, utøvere og fanklubber.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234BB971'/%3E%3Ctext x='32' y='44' font-family='Arial Black,sans-serif' font-size='34' font-weight='900' text-anchor='middle' fill='%23171719'%3EID%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FF3325'/%3E%3Ctext x='32' y='44' font-family='Arial Black,sans-serif' font-size='34' font-weight='900' text-anchor='middle' fill='%23151525'%3EID%3C/text%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Zalando Sans";src:url("assets/fonts/ZalandoSans-Variable.ttf") format("truetype");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Zalando Sans Expanded";src:url("assets/fonts/ZalandoSansExpanded-Variable.ttf") format("truetype");font-weight:200 900;font-display:swap}
 :root{color-scheme:light dark;
---black:#171719;--white:#fff;--green:#4BB971;--green-d:#3A9C5C;
---bg:light-dark(#fff,#171719);--ink:light-dark(#171719,#fff);--muted:light-dark(#4A4A4F,#C9C9CD);
---cream:light-dark(#FCFAD7,#24241A);--sand:light-dark(#F2F1EC,#232326);--line:light-dark(#E2E1DC,#34343A);
+--black:#151525;--white:#fff;--red:#FF3325;--blue:#1984DA;--blue-ink:light-dark(#1475BF,#4FA3E6);
+--bg:light-dark(#fff,#151525);--ink:light-dark(#151525,#fff);--muted:light-dark(#4A4A5C,#C5C5D3);
+--cream:light-dark(#FFEEDD,#22223A);--sand:light-dark(#FFF7EE,#1C1C30);--line:light-dark(#EBD9C6,#34344C);
 --sans:"Zalando Sans",system-ui,sans-serif;--display:"Zalando Sans Expanded","Arial Black",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -33,36 +33,36 @@ section{padding:clamp(56px,9vw,104px) 0}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:clamp(32px,5vw,56px)}
 .head p{max-width:520px;color:var(--muted);font-size:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font:700 16px/1 var(--sans);text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit;border-radius:999px}
-.btn.go{background:var(--green);border-color:var(--green);color:var(--black)}
-.btn:hover{background:var(--green-d);border-color:var(--green-d);color:var(--black)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.btn.go{background:var(--red);border-color:var(--red);color:var(--black)}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:var(--black)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* topp */
 header{position:sticky;top:0;z-index:10;background:var(--black);color:var(--white)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
 .logo{font:900 20px/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:26px;height:26px;background:var(--green);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
-.logo b{font-weight:900}.logo span{color:var(--green)}
+.logo i{width:26px;height:26px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.logo b{font-weight:900}.logo span{color:var(--blue)}
 nav{display:flex;gap:26px;font-weight:600;font-size:15px}
-nav a{text-decoration:none}nav a:hover{color:var(--green)}
+nav a{text-decoration:none}nav a:hover{color:var(--red)}
 #menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer;font:700 15px var(--sans)}
 @media(max-width:860px){
  #menu{display:block}
  nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--black);flex-direction:column;gap:0;padding:8px clamp(16px,4vw,32px) 20px}
- nav.open{display:flex}nav a{padding:12px 0;font-size:18px;border-bottom:1px solid #34343A}
+ nav.open{display:flex}nav a{padding:12px 0;font-size:18px;border-bottom:1px solid #34344C}
 }
 
 /* hero */
 .hero{background:var(--black);color:var(--white);padding:0}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(78vh,720px)}
 .hero .txt{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(40px,6vw,80px) clamp(16px,4vw,48px) clamp(40px,6vw,80px) max(clamp(16px,4vw,32px),calc((100vw - 1240px)/2 + 32px))}
-.hero h1 span{color:var(--green)}
-.hero .lead{font-size:clamp(18px,1.8vw,21px);color:#C9C9CD;max-width:520px}
+.hero h1 span{color:var(--red)}
+.hero .lead{font-size:clamp(18px,1.8vw,21px);color:#C5C5D3;max-width:520px}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px}
 .hero figure{margin:0;position:relative}
 .hero figure img{width:100%;height:100%;object-fit:cover;object-position:40% center}
-.hero figcaption{position:absolute;left:16px;bottom:16px;background:var(--black);padding:6px 10px;font-size:13px;color:#C9C9CD}
-.strip{background:var(--green);color:var(--black);font:900 clamp(14px,1.6vw,17px)/1 var(--display);text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:16px 0}
+.hero figcaption{position:absolute;left:16px;bottom:16px;background:var(--black);padding:6px 10px;font-size:13px;color:#C5C5D3}
+.strip{background:var(--red);color:var(--black);font:900 clamp(14px,1.6vw,17px)/1 var(--display);text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:16px 0}
 .strip div{display:inline-flex;gap:36px;animation:roll 40s linear infinite;padding-left:36px}
 @keyframes roll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.strip div{animation:none}}
@@ -87,7 +87,7 @@ nav a{text-decoration:none}nav a:hover{color:var(--green)}
 /* tjenester */
 .svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 48px}
 .svc div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 16px;padding:24px 0;border-top:1px solid var(--line)}
-.svc b{grid-row:span 2;font:900 15px/1.6 var(--display);color:var(--green-d)}
+.svc b{grid-row:span 2;font:900 15px/1.6 var(--display);color:var(--blue-ink)}
 .svc h3{font-size:18px}
 .svc p{color:var(--muted);font-size:16px}
 
@@ -108,18 +108,18 @@ nav a{text-decoration:none}nav a:hover{color:var(--green)}
 
 /* prosess */
 #prosess{background:var(--black);color:var(--white)}
-#prosess .head p{color:#C9C9CD}
+#prosess .head p{color:#C5C5D3}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
-.steps li{background:#232326;padding:24px 20px 28px;display:flex;flex-direction:column;gap:10px;position:relative}
-.steps li::before{content:"";height:6px;background:var(--green);width:calc(var(--w) * 1%);display:block;margin-bottom:10px}
-.steps small{font-size:13px;color:var(--green);font-weight:700}
-.steps p{font-size:15px;color:#C9C9CD}
+.steps li{background:#22223A;padding:24px 20px 28px;display:flex;flex-direction:column;gap:10px;position:relative}
+.steps li::before{content:"";height:6px;background:var(--red);width:calc(var(--w) * 1%);display:block;margin-bottom:10px}
+.steps small{font-size:13px;color:#4FA3E6;font-weight:700}
+.steps p{font-size:15px;color:#C5C5D3}
 @media(max-width:960px){.steps{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}}
 
 /* pakker */
 .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
 .pack{border:2px solid var(--ink);padding:28px 26px;display:flex;flex-direction:column;gap:14px}
-.pack.hot{background:var(--green);border-color:var(--green);color:var(--black)}
+.pack.hot{background:var(--blue);border-color:var(--blue);color:var(--black)}
 .pack small{font-weight:700;font-size:14px}
 .pack ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px}
 .pack li{padding-left:22px;position:relative}
@@ -134,7 +134,7 @@ details{border-top:2px solid var(--ink)}
 details:last-child{border-bottom:2px solid var(--ink)}
 summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:18px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:14px;font:900 26px var(--display);color:var(--green-d)}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font:900 26px var(--display);color:var(--red)}
 details[open] summary::after{content:"–"}
 details p{padding:0 0 22px;color:var(--muted);max-width:640px}
 @media(max-width:760px){.faq{grid-template-columns:1fr}}
@@ -148,7 +148,7 @@ details p{padding:0 0 22px;color:var(--muted);max-width:640px}
 @media(max-width:640px){.about{grid-template-columns:1fr}.about img{max-width:220px}}
 
 /* kontakt */
-#kontakt{background:var(--green);color:var(--black)}
+#kontakt{background:var(--blue);color:var(--black)}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
 .contact .t{display:flex;flex-direction:column;gap:20px}
 .contact .t p{font-size:19px;max-width:460px}
@@ -156,14 +156,14 @@ details p{padding:0 0 22px;color:var(--muted);max-width:640px}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
 label.full{grid-column:1/-1}
-input,select,textarea{font:16px/1.4 var(--sans);padding:13px 14px;border:2px solid var(--black);background:#fff;color:#171719;border-radius:0;min-height:52px;width:100%}
+input,select,textarea{font:16px/1.4 var(--sans);padding:13px 14px;border:2px solid var(--black);background:#fff;color:#151525;border-radius:0;min-height:52px;width:100%}
 textarea{min-height:130px;resize:vertical}
 form .btn{grid-column:1/-1;justify-self:start;background:var(--black);color:#fff;border-color:var(--black)}
 form .btn:hover{background:#fff;color:var(--black);border-color:var(--black)}
 #svar{grid-column:1/-1;font-weight:700;font-size:15px}
 @media(max-width:760px){.contact,form{grid-template-columns:1fr}}
 
-footer{background:var(--black);color:#C9C9CD;padding:32px 0;font-size:14px}
+footer{background:var(--black);color:#C5C5D3;padding:32px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </style>
 </head>
@@ -294,12 +294,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <script>
 {
 const ico = {
- klubb:'<svg class="ico" viewBox="0 0 44 44"><path d="M6 4h32v20L22 40 6 24z" fill="var(--green)"/><path d="M6 17h32" stroke="currentColor" stroke-width="3"/></svg>',
- esport:'<svg class="ico" viewBox="0 0 44 44"><rect x="3" y="13" width="38" height="20" rx="10" fill="var(--green)"/><path d="M13 19v8M9 23h8" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="21" r="2.4" fill="currentColor"/><circle cx="34" cy="25" r="2.4" fill="currentColor"/></svg>',
- utover:'<svg class="ico" viewBox="0 0 44 44"><circle cx="26" cy="8" r="5" fill="var(--green)"/><path d="M8 40l8-12 6 4 4-12 8 6M14 20l8-4 6 4" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>',
- fan:'<svg class="ico" viewBox="0 0 44 44"><path d="M8 4v38" stroke="currentColor" stroke-width="3"/><path d="M10 6h28l-6 9 6 9H10z" fill="var(--green)"/></svg>',
- arr:'<svg class="ico" viewBox="0 0 44 44"><path d="M14 2l8 14 8-14" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="22" cy="28" r="13" fill="var(--green)"/><circle cx="22" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
- forb:'<svg class="ico" viewBox="0 0 44 44"><rect x="4" y="4" width="16" height="16" fill="var(--green)"/><rect x="24" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"/><rect x="24" y="24" width="16" height="16" fill="var(--green)"/></svg>'
+ klubb:'<svg class="ico" viewBox="0 0 44 44"><path d="M6 4h32v20L22 40 6 24z" fill="var(--red)"/><path d="M6 17h32" stroke="currentColor" stroke-width="3"/></svg>',
+ esport:'<svg class="ico" viewBox="0 0 44 44"><rect x="3" y="13" width="38" height="20" rx="10" fill="var(--red)"/><path d="M13 19v8M9 23h8" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="21" r="2.4" fill="currentColor"/><circle cx="34" cy="25" r="2.4" fill="currentColor"/></svg>',
+ utover:'<svg class="ico" viewBox="0 0 44 44"><circle cx="26" cy="8" r="5" fill="var(--red)"/><path d="M8 40l8-12 6 4 4-12 8 6M14 20l8-4 6 4" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+ fan:'<svg class="ico" viewBox="0 0 44 44"><path d="M8 4v38" stroke="currentColor" stroke-width="3"/><path d="M10 6h28l-6 9 6 9H10z" fill="var(--red)"/></svg>',
+ arr:'<svg class="ico" viewBox="0 0 44 44"><path d="M14 2l8 14 8-14" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="22" cy="28" r="13" fill="var(--red)"/><circle cx="22" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
+ forb:'<svg class="ico" viewBox="0 0 44 44"><rect x="4" y="4" width="16" height="16" fill="var(--red)"/><rect x="24" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"/><rect x="24" y="24" width="16" height="16" fill="var(--red)"/></svg>'
 };
 const who = [
  ['klubb','Idrettslag og klubber','Nytt eller oppusset klubbmerke, felles profil for alle avdelinger og maler frivillige faktisk klarer å bruke.',['Klubbmerke','Avdelinger','Profilhåndbok','Maler']],
