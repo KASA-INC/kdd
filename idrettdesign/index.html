@@ -137,7 +137,6 @@ nav a.cta:hover{background:#ff5a4f}
 .case dt{font-size:12px;color:#C8C8F0}.case dd{margin:0;font-weight:700}
 .avd{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
 .avd figure{margin:0;background:#FFFFF5;border-radius:var(--r-s);padding:16px 12px 10px;transition:transform .3s}
-.avd figure:hover{transform:translateY(-4px) rotate(-1deg)}
 .avd figcaption{color:#141E28;font-size:13px;font-weight:700;text-align:center;padding-top:6px}
 .note{margin-top:20px;font-size:14px;color:#C8C8F0}
 @media(max-width:900px){.case .badge,.case .facts{grid-column:1/-1}.avd{grid-template-columns:repeat(auto-fill,minmax(min(46%,130px),1fr))}}
@@ -170,7 +169,6 @@ nav a.cta:hover{background:#ff5a4f}
 .pack .price{margin-top:auto;padding:14px 18px;border-radius:999px;font-weight:700;background:var(--card);color:var(--ink);text-align:center}
 .pack.hot .price{background:var(--navy);color:#fff}
 .pack.dark .price{background:var(--red);color:var(--navy)}
-.pack .pop{align-self:flex-start;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--navy);color:#fff}
 .addon{margin-top:24px;color:var(--muted);font-size:16px}
 
 /* faq */
@@ -191,7 +189,7 @@ details p{padding:0 24px 24px;color:var(--muted);max-width:640px}
 .about .t{display:flex;flex-direction:column;gap:20px;max-width:680px}
 .about .t p{font-size:19px}
 .about .t p+p{color:var(--muted);font-size:17px}
-@media(max-width:700px){.about{grid-template-columns:1fr}.about img{max-width:260px}}
+@media(max-width:700px){.about{grid-template-columns:1fr}.about>.rv.im{max-width:260px}}
 
 /* kontakt */
 #kontakt{padding-top:0}
@@ -234,9 +232,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .vs .row.rv.on .ai,.vs .row.rv.on .hu{opacity:1;transform:none}
 .vs .row.rv{opacity:1;transform:none}
 .ainote{margin-top:24px;border-radius:var(--r);padding:28px;background:var(--red);color:var(--navy);display:flex;gap:18px;align-items:flex-start;font-size:18px}
-.ainote .i{flex:none;width:36px;height:36px;animation:twinkle 3s ease-in-out infinite}
+.ainote .i{flex:none;width:36px;height:36px;}
 .ainote b{display:block;font:900 20px/1.1 var(--display);text-transform:uppercase;margin-bottom:6px}
-@keyframes twinkle{50%{transform:rotate(18deg) scale(1.15)}}
 @media(max-width:900px){.vs .row{grid-template-columns:1fr 1fr}.vs .topic{grid-column:1/-1}}
 @media(max-width:560px){.vs .row{grid-template-columns:1fr}}
 
@@ -249,34 +246,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @keyframes up{to{transform:none}}
 .hero .side,.hero small{opacity:0;animation:fade .9s .6s forwards}
 @keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero img{will-change:transform}
-.tag::before{animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
-.btn.red{position:relative;overflow:hidden}
-.btn.red::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%)}
-.btn.red:hover::after{transform:translateX(120%);transition:transform .7s}
-.tile:hover .ic .i{animation:wiggle .6s}
-@keyframes wiggle{25%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(10deg)}}
 .tile.big img{transition:transform 1.2s cubic-bezier(.2,.7,0,1)}
 .tile.big:hover img{transform:scale(1.06)}
-.svc div:hover b .i{animation:pop .5s}
-@keyframes pop{40%{transform:scale(1.3) rotate(-8deg)}}
-.case .badge img{animation:float 6s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px) rotate(-1.5deg)}}
 .steps li::before{display:inline-block;transform-origin:left bottom;transition:transform .7s cubic-bezier(.3,1.6,.5,1) .2s}
 .steps li.rv::before{transform:scale(.4)}.steps li.rv.on::before{transform:none}
-.pack.rv.on{transition:transform .25s ease-out,opacity .7s;transition-delay:0s}
+
 details[open] p{animation:fade .5s}
 .contact{position:relative;overflow:hidden;isolation:isolate}
-.contact::before{content:"";position:absolute;width:60%;aspect-ratio:1;right:-15%;top:-30%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);z-index:-1;animation:drift 12s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(-40%,50%) scale(1.3)}}
-.strip div{animation:none}
 @media(prefers-reduced-motion:reduce){.hero h1 .ln>span,.hero .side,.hero small{animation:none;transform:none;opacity:1}.tag::before,.case .badge img,.contact::before,.ainote .i{animation:none}.vs .row.rv .ai,.vs .row.rv .hu{opacity:1;transform:none;transition:none}.steps li.rv::before{transform:none}}
 
 /* inntoning */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,0,1),transform .7s cubic-bezier(.2,.7,0,1)}
+:root{--ease:cubic-bezier(.16,.8,.2,1)}
+.rv{opacity:0;transform:translateY(56px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .rv.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.strip div,.hero img{animation:none}.tile,.svc div,.avd figure,.btn{transition:none}}
+.rv.done{transition-duration:.3s;transition-delay:0s}
+.rv.sc{transform:translateY(48px) scale(.92)}
+.rv.sc.on{transform:none}
+/* bilder avdekkes nedenfra */
+.rv.im{opacity:1;transform:none;clip-path:inset(100% 0 0 0 round var(--r));transition:clip-path 1.2s var(--ease) var(--d,0s)}
+.rv.im.on{clip-path:inset(0 0 0 0 round var(--r))}
+.rv.im img{transform:scale(1.25);transition:transform 1.6s var(--ease) var(--d,0s)}
+.rv.im.on img{transform:none}
+/* overskrifter: ord for ord */
+h2 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+h2 .w>span{display:inline-block;transform:translateY(115%);transition:transform 1s var(--ease) calc(var(--d,0s) + var(--i) * 70ms)}
+.on h2 .w>span{transform:none}
+/* overskriftsblokker: hver del for seg */
+.head.rv,.faq>.rv{opacity:1;transform:none}
+.rv .tag{opacity:0;transform:translateX(-24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.on .tag{opacity:1;transform:none}
+.head.rv>p{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease) .35s,transform 1s var(--ease) .35s}
+.head.rv.on>p{opacity:1;transform:none}
+/* lister og brikker i rekkefølge */
+.rv [data-s]{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease) calc(var(--d,0s) + .3s + var(--i) * 80ms),transform .6s var(--ease) calc(var(--d,0s) + .3s + var(--i) * 80ms)}
+.rv.on [data-s]{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.rv.im,.rv.im img,h2 .w>span,.rv .tag,.head.rv>p,.rv [data-s]{opacity:1;transform:none;clip-path:none;transition:none}.strip div,.hero img{animation:none}.tile,.svc div,.avd figure,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -324,7 +328,7 @@ details[open] p{animation:fade .5s}
  <div class="wrap">
   <div class="head rv"><div><span class="tag">Utvalgt arbeid</span><h2>Hasle-Løren</h2></div><p>Mitt lokale idrettslag hadde en fin logo, men den ble gjengitt forskjellig på hver flate. Jeg har ryddet og utvidet profilen for den digitale tiden.</p></div>
   <div class="case">
-   <div class="badge rv"><img src="assets/hasle/merke.png" alt="Hasle-Lørens klubbmerke: skjold i rødt, hvitt og blått med gullkant"></div>
+   <div class="badge rv im"><img src="assets/hasle/merke.png" alt="Hasle-Lørens klubbmerke: skjold i rødt, hvitt og blått med gullkant"></div>
    <div class="facts rv">
     <h3>Kjent merke, nå i én versjon</h3>
     <p>Formen, rødt og blått og båndet er beholdt. Det nye er at det finnes én riktig versjon, med faste fargenyanser og et system som gjør det enkelt for frivillige å lage plakater og innlegg.</p>
@@ -369,7 +373,7 @@ details[open] p{animation:fade .5s}
 
 <section id="om">
  <div class="wrap about">
-  <img class="rv" src="assets/kristian.jpg" alt="Portrett av Kristian Dalen">
+  <div class="rv im" style="border-radius:var(--r);overflow:hidden"><img src="assets/kristian.jpg" alt="Portrett av Kristian Dalen"></div>
   <div class="t rv">
    <span class="tag" style="align-self:flex-start;margin:0">Om</span>
    <h2>Kristian Dalen</h2>
@@ -381,7 +385,7 @@ details[open] p{animation:fade .5s}
 
 <section id="kontakt">
  <div class="wrap">
-  <div class="contact rv">
+  <div class="contact rv sc">
    <div class="t">
     <h2>Fortell om laget ditt</h2>
     <p>Hva heter dere, hva driver dere med, og hva trenger dere? Jeg svarer innen to virkedager med forslag til neste steg.</p>
@@ -462,15 +466,15 @@ $('vs').innerHTML = vs.map(([i,t,a,h]) => `<div class="row rv"><div class="topic
 const words = ['Klubbmerker','Visuelle profiler','Drakter','Kampdagsgrafikk','E-sport','Utøverlogoer','Supporterprofiler','Cuper og løp'];
 $('strip').innerHTML = [...words,...words].map(w => `<span>${w}</span><b></b>`).join('');
 $('who').innerHTML = who.map(([i,t,p,tags,k]) => k === 'big'
- ? `<article class="tile big rv"><img src="assets/hasle/hero.jpg" alt="" loading="lazy"><span class="ic">${I[i]}</span><div class="in"><h3>${t}</h3><p>${p}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`
- : `<article class="tile ${k} rv"><span class="ic">${I[i]}</span><h3>${t}</h3><p>${p}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')
- + `<a class="tile cta rv" href="#kontakt"><h3>Finner du ikke laget ditt her?</h3><p>Padelsenter, russelag eller sportspodkast: alt som har med idrett å gjøre, er aktuelt.</p><span class="go">Ta kontakt${I.arrow}</span></a>`;
+ ? `<article class="tile big rv im"><img src="assets/hasle/hero.jpg" alt="" loading="lazy"><span class="ic">${I[i]}</span><div class="in"><h3>${t}</h3><p>${p}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`
+ : `<article class="tile ${k} rv sc"><span class="ic">${I[i]}</span><h3>${t}</h3><p>${p}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')
+ + `<a class="tile cta rv sc" href="#kontakt"><h3>Finner du ikke laget ditt her?</h3><p>Padelsenter, russelag eller sportspodkast: alt som har med idrett å gjøre, er aktuelt.</p><span class="go">Ta kontakt${I.arrow}</span></a>`;
 $('extra').innerHTML = extra.map(x => `<em>${x}</em>`).join('');
-$('svc').innerHTML = svc.map(([i,t,p]) => `<div class="rv"><b>${I[i]}</b><h3>${t}</h3><p>${p}</p></div>`).join('');
+$('svc').innerHTML = svc.map(([i,t,p]) => `<div class="rv sc"><b>${I[i]}</b><h3>${t}</h3><p>${p}</p></div>`).join('');
 $('caseList').innerHTML = caseList.map(x => `<li>${I.check}${x}</li>`).join('');
-$('avd').innerHTML = avd.map(([f,n]) => `<figure class="rv"><img src="assets/hasle/avd-${f}.png" alt="Hasle-Løren-merket for ${n.toLowerCase()}"><figcaption>${n}</figcaption></figure>`).join('');
-$('steps').innerHTML = steps.map(([t,p,d]) => `<li class="rv"><small>${d}</small><h3>${t}</h3><p>${p}</p></li>`).join('');
-$('packs').innerHTML = packs.map(([t,s,l,k]) => `<div class="pack ${k} rv">${k==='hot'?'<span class="pop">Anbefalt</span>':''}<h3>${t}</h3><small>${s}</small><ul>${l.map(x=>`<li>${I.check}${x}</li>`).join('')}</ul><p class="price">Fast pris etter samtale</p></div>`).join('');
+$('avd').innerHTML = avd.map(([f,n]) => `<figure class="rv sc"><img src="assets/hasle/avd-${f}.png" alt="Hasle-Løren-merket for ${n.toLowerCase()}"><figcaption>${n}</figcaption></figure>`).join('');
+$('steps').innerHTML = steps.map(([t,p,d]) => `<li class="rv sc"><small>${d}</small><h3>${t}</h3><p>${p}</p></li>`).join('');
+$('packs').innerHTML = packs.map(([t,s,l,k]) => `<div class="pack ${k} rv sc"><h3>${t}</h3><small>${s}</small><ul>${l.map(x=>`<li>${I.check}${x}</li>`).join('')}</ul><p class="price">Fast pris etter samtale</p></div>`).join('');
 $('qa').innerHTML = qa.map(([q,a]) => `<details class="rv"><summary>${q}${I.plus}</summary><p>${a}</p></details>`).join('');
 $('f-type').innerHTML = ['Idrettslag eller klubb','E-sportlag','Utøver','Fanklubb eller supportergruppe','Cup, løp eller stevne','Annet'].map(x=>`<option>${x}</option>`).join('');
 $('menu').innerHTML = I.menu;
@@ -480,26 +484,18 @@ const menu = $('menu'), nav = $('nav');
 menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
 nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
 
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const strip = $('strip'), heroImg = document.querySelector('.hero img');
-let x = 0, lastY = scrollY, boost = 0;
-const tick = () => {
- const y = scrollY, dy = y - lastY; lastY = y;
- boost += (Math.min(Math.abs(dy), 60) * .12 - boost) * .1;
- x -= .6 + boost; const half = strip.scrollWidth / 2; if (-x >= half) x += half;
- strip.style.transform = `translateX(${x}px)`;
- if (y < innerHeight) heroImg.style.translate = `0 ${y * .25}px`;
- requestAnimationFrame(tick);
-};
-if (!still) requestAnimationFrame(tick);
-
-if (!still && matchMedia('(pointer:fine)').matches) for (const c of document.querySelectorAll('.pack')) {
- c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(900px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg) translateY(-4px)`; });
- c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -12% 0px' });
+for (const h of document.querySelectorAll('h2')) {
+ let i = 0;
+ h.innerHTML = h.innerHTML.split(/(<br>)/).map(part => part === '<br>' ? part : part.split(' ').filter(Boolean).map(w => `<span class="w" style="--i:${i++}"><span>${w}</span></span>`).join(' ')).join('');
 }
-
-const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.rv').forEach((el, n) => { el.style.transitionDelay = (n % 4) * 70 + 'ms'; io.observe(el); });
+for (const g of document.querySelectorAll('.facts ul, .chips, .tile ul, .pack ul, .case dl')) [...g.children].forEach((c, i) => { c.dataset.s = ''; c.style.setProperty('--i', i); });
+for (const el of document.querySelectorAll('.rv')) {
+ const sibs = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
+ el.style.setProperty('--d', Math.min(sibs.indexOf(el), 8) * 90 + 'ms');
+ el.addEventListener('transitionend', e => { if (e.target === el && el.classList.contains('on')) el.classList.add('done'); });
+ io.observe(el);
+}
 
 $('form').addEventListener('submit', e => {
  e.preventDefault();
