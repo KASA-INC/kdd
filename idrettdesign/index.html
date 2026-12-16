@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Idrettdesign</title>
 <meta name="claude:search" content="Nettside for en sportsdesigner som lager visuelle identiteter for idrettslag, e-sportlag, utøvere, fanklubber og arrangementer. Siden viser tjenester, målgrupper, et klubbcase, arbeidsprosess, pakker, spørsmål og svar og et kontaktskjema. Mørkeblått toppfelt med treningsfoto, røde og blå aksenter og ferskenkremfelt, kraftig bred typografi.">
+<!-- Ikoner: Fluent UI System Icons (Microsoft, MIT-lisens) via Iconify -->
 <meta name="description" content="Klubbmerker, visuelle profiler, drakter og kampdagsgrafikk for idrettslag, e-sportlag, utøvere og fanklubber.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FF3325'/%3E%3Ctext x='32' y='44' font-family='Arial Black,sans-serif' font-size='34' font-weight='900' text-anchor='middle' fill='%23151525'%3EID%3C/text%3E%3C/svg%3E">
@@ -22,6 +23,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
 img{display:block;max-width:100%}
+.i{display:block;fill:currentColor}
 a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;margin:0;line-height:1}
 h1{font-size:clamp(38px,5.4vw,78px);letter-spacing:-.02em;line-height:.95}
@@ -45,9 +47,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 .logo b{font-weight:900}.logo span{color:var(--blue)}
 nav{display:flex;gap:26px;font-weight:600;font-size:15px}
 nav a{text-decoration:none}nav a:hover{color:var(--red)}
-#menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer;font:700 15px var(--sans)}
+#menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer;padding:8px}#menu .i{width:28px;height:28px}
 @media(max-width:860px){
- #menu{display:block}
+ #menu{display:grid;place-items:center}
  nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--black);flex-direction:column;gap:0;padding:8px clamp(16px,4vw,32px) 20px}
  nav.open{display:flex}nav a{padding:12px 0;font-size:18px;border-bottom:1px solid #34344C}
 }
@@ -73,7 +75,7 @@ nav a{text-decoration:none}nav a:hover{color:var(--red)}
 .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
 @media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.who{grid-template-columns:1fr}}
 .who article{background:var(--cream);padding:28px 24px 30px;display:flex;flex-direction:column;gap:12px}
-.who .ico{width:44px;height:44px}
+.who .i{width:44px;height:44px;color:var(--red)}
 .who p{color:var(--muted);font-size:16px}
 .who ul{margin:auto 0 0;padding:12px 0 0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .who li{font-size:13px;font-weight:700;padding:5px 10px;background:var(--bg);border-radius:999px}
@@ -87,7 +89,7 @@ nav a{text-decoration:none}nav a:hover{color:var(--red)}
 /* tjenester */
 .svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 48px}
 .svc div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 16px;padding:24px 0;border-top:1px solid var(--line)}
-.svc b{grid-row:span 2;font:900 15px/1.6 var(--display);color:var(--blue-ink)}
+.svc b{grid-row:span 2;width:44px;height:44px;display:grid;place-items:center;background:var(--cream);color:var(--red)}.svc b .i{width:26px;height:26px}
 .svc h3{font-size:18px}
 .svc p{color:var(--muted);font-size:16px}
 
@@ -122,8 +124,7 @@ nav a{text-decoration:none}nav a:hover{color:var(--red)}
 .pack.hot{background:var(--blue);border-color:var(--blue);color:var(--black)}
 .pack small{font-weight:700;font-size:14px}
 .pack ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px}
-.pack li{padding-left:22px;position:relative}
-.pack li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.pack li{display:flex;gap:10px;align-items:flex-start}.pack li .i{flex:none;width:20px;height:20px;margin-top:2px;color:var(--red)}.pack.hot li .i{color:var(--black)}
 .pack .price{margin-top:auto;padding-top:16px;border-top:1px solid currentColor;font-weight:700}
 .addon{margin-top:24px;color:var(--muted);font-size:16px}
 
@@ -134,8 +135,8 @@ details{border-top:2px solid var(--ink)}
 details:last-child{border-bottom:2px solid var(--ink)}
 summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:18px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:14px;font:900 26px var(--display);color:var(--red)}
-details[open] summary::after{content:"–"}
+summary::after{content:"";position:absolute;right:4px;top:22px;width:24px;height:24px;background:var(--red);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='currentColor' d='M12 3.25a.75.75 0 0 1 .75.75v7.25H20a.75.75 0 0 1 0 1.5h-7.25V20a.75.75 0 0 1-1.5 0v-7.25H4a.75.75 0 0 1 0-1.5h7.25V4a.75.75 0 0 1 .75-.75'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='currentColor' d='M12 3.25a.75.75 0 0 1 .75.75v7.25H20a.75.75 0 0 1 0 1.5h-7.25V20a.75.75 0 0 1-1.5 0v-7.25H4a.75.75 0 0 1 0-1.5h7.25V4a.75.75 0 0 1 .75-.75'/%3E%3C/svg%3E") center/contain no-repeat}
+details[open] summary::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='currentColor' d='M3.754 12.5h16.492a.75.75 0 0 0 0-1.5H3.754a.75.75 0 0 0 0 1.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='currentColor' d='M3.754 12.5h16.492a.75.75 0 0 0 0-1.5H3.754a.75.75 0 0 0 0 1.5'/%3E%3C/svg%3E")}
 details p{padding:0 0 22px;color:var(--muted);max-width:640px}
 @media(max-width:760px){.faq{grid-template-columns:1fr}}
 
@@ -152,7 +153,7 @@ details p{padding:0 0 22px;color:var(--muted);max-width:640px}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
 .contact .t{display:flex;flex-direction:column;gap:20px}
 .contact .t p{font-size:19px;max-width:460px}
-.contact .t a{font-weight:700;font-size:19px}
+.contact .t a{font-weight:700;font-size:19px}.ci{display:inline-flex;align-items:center;gap:10px}.ci .i{width:24px;height:24px}.btn .i{width:20px;height:20px;margin-left:8px}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
 label.full{grid-column:1/-1}
@@ -172,7 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <header>
  <div class="wrap">
   <a class="logo" href="#top"><i></i><b>Idrett<span>design</span></b></a>
-  <button id="menu" aria-expanded="false" aria-controls="nav">Meny</button>
+  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Meny"></button>
   <nav id="nav">
    <a href="#hvem">For hvem</a><a href="#tjenester">Tjenester</a><a href="#arbeid">Arbeid</a><a href="#prosess">Prosess</a><a href="#pakker">Pakker</a><a href="#om">Om</a><a href="#kontakt">Kontakt</a>
   </nav>
@@ -185,7 +186,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="txt">
    <h1>Identitet for <span>idretten</span></h1>
    <p class="lead">Klubbmerker, visuelle profiler, drakter og kampdagsgrafikk for idrettslag, e-sportlag, utøvere og fanklubber. Laget for å fungere like godt på brystet som på Instagram.</p>
-   <div class="row"><a class="btn go" href="#kontakt">Fortell om laget ditt</a><a class="btn" href="#arbeid">Se arbeid</a></div>
+   <div class="row"><a class="btn go" href="#kontakt">Fortell om laget ditt<span data-i="arrow"></span></a><a class="btn" href="#arbeid">Se arbeid</a></div>
   </div>
   <figure><img src="assets/hasle/hero.jpg" alt="Unge utøvere i røde og blå treningsdresser varmer opp på kunstgressbane i kveldslys"><figcaption>Fra profilarbeidet for Hasle-Løren</figcaption></figure>
  </div>
@@ -273,8 +274,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="t">
    <h2>Fortell om laget ditt</h2>
    <p>Hva heter dere, hva driver dere med, og hva trenger dere? Jeg svarer innen to virkedager med forslag til neste steg.</p>
-   <a href="mailto:kristiandalen84@gmail.com">kristiandalen84@gmail.com</a>
-   <a href="tel:+4797069333">970 69 333</a>
+   <a class="ci" href="mailto:kristiandalen84@gmail.com"><span data-i="mail"></span>kristiandalen84@gmail.com</a>
+   <a class="ci" href="tel:+4797069333"><span data-i="call"></span>970 69 333</a>
   </div>
   <form id="form">
    <label>Navn<input id="f-navn" name="navn" autocomplete="name" required></label>
@@ -293,21 +294,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 {
-const ico = {
- klubb:'<svg class="ico" viewBox="0 0 44 44"><path d="M6 4h32v20L22 40 6 24z" fill="var(--red)"/><path d="M6 17h32" stroke="currentColor" stroke-width="3"/></svg>',
- esport:'<svg class="ico" viewBox="0 0 44 44"><rect x="3" y="13" width="38" height="20" rx="10" fill="var(--red)"/><path d="M13 19v8M9 23h8" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="21" r="2.4" fill="currentColor"/><circle cx="34" cy="25" r="2.4" fill="currentColor"/></svg>',
- utover:'<svg class="ico" viewBox="0 0 44 44"><circle cx="26" cy="8" r="5" fill="var(--red)"/><path d="M8 40l8-12 6 4 4-12 8 6M14 20l8-4 6 4" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>',
- fan:'<svg class="ico" viewBox="0 0 44 44"><path d="M8 4v38" stroke="currentColor" stroke-width="3"/><path d="M10 6h28l-6 9 6 9H10z" fill="var(--red)"/></svg>',
- arr:'<svg class="ico" viewBox="0 0 44 44"><path d="M14 2l8 14 8-14" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="22" cy="28" r="13" fill="var(--red)"/><circle cx="22" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
- forb:'<svg class="ico" viewBox="0 0 44 44"><rect x="4" y="4" width="16" height="16" fill="var(--red)"/><rect x="24" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"/><rect x="24" y="24" width="16" height="16" fill="var(--red)"/></svg>'
-};
+const I = {"shield": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.01 22c-.07 0-.15-.01-.22-.03C11.43 21.86 3 19.24 3 12V5.85c0-.39.29-.71.68-.75c.04 0 3.65-.38 7.93-2.99c.24-.15.54-.15.78 0c4.28 2.62 7.89 2.99 7.93 2.99c.38.04.68.36.68.75V12c0 7.24-8.42 9.86-8.78 9.97A.8.8 0 0 1 12 22z\"/></svg>", "esport": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M7.82 4.047a2.86 2.86 0 0 1 1.974.338l.557.325c.328.191.7.292 1.08.292h1.141c.379 0 .75-.101 1.078-.292l.558-.324a2.86 2.86 0 0 1 1.973-.338l1.384.264A2.86 2.86 0 0 1 19.57 5.81c1.595 3.111 2.791 5.636 3.236 7.777c.46 2.206.132 4.069-1.343 5.763c-.833.955-2.222.774-2.962-.06c-.69-.779-1.495-1.707-2.275-2.612a2.15 2.15 0 0 0-1.629-.75h-5.19a2.16 2.16 0 0 0-1.63.75c-.78.905-1.585 1.833-2.274 2.61c-.74.835-2.13 1.017-2.962.06c-1.475-1.693-1.802-3.556-1.344-5.762c.445-2.14 1.642-4.666 3.236-7.777a2.86 2.86 0 0 1 2.004-1.5zM12 8a1 1 0 1 0 0 2.002A1 1 0 0 0 12 8\"/></svg>", "run": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M8.976 3.56a.75.75 0 0 0-1.475.146c-1.82.595-2.951 1.517-3.624 2.589c-.708 1.126-.849 2.324-.873 3.246l-.002.093l-.507.633a2.25 2.25 0 0 0 .497 3.27l9.067 6.131a7.75 7.75 0 0 0 4.342 1.33h2.208a3.392 3.392 0 0 0 3.36-3.858c-.238-1.66-1.673-2.81-2.952-3.427c-.415-.2-.758-.46-.986-.796l-2.583-4.444a.75.75 0 0 0-.26-1.47q-.496.038-.984.018c-2.36-.098-4.365-1.2-5.074-2.987a4 4 0 0 1-.154-.474m-2.583 2.3L7.98 8.605a1.5 1.5 0 0 1-.55 2.049l-.385.222l-2.52-1.7c.052-.697.207-1.421.623-2.084c.266-.424.658-.85 1.247-1.232m2.042 5.954l2.793-1.613a1.5 1.5 0 0 1 2.049.55l.524.907a1.5 1.5 0 0 1-.55 2.049l-1.083.626zm7.934 6.183h4.092a1.89 1.89 0 0 1-1.852 1.501h-2.208a6.25 6.25 0 0 1-3.501-1.072l-9.068-6.132a.75.75 0 0 1-.166-1.09l.415-.518l9.632 6.498a4.75 4.75 0 0 0 2.656.813\"/></svg>", "flag": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M3 3.748a.75.75 0 0 1 .75-.75h16.504a.75.75 0 0 1 .6 1.2L16.69 9.75l4.164 5.551a.75.75 0 0 1-.6 1.2H4.5v4.75a.75.75 0 0 1-.648.743L3.75 22a.75.75 0 0 1-.743-.648L3 21.25z\"/></svg>", "medal": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 14a4 4 0 1 1 0 8a4 4 0 0 1 0-8m5.8-11.912a3.25 3.25 0 0 1 1.786 1.132l.702.878a3.25 3.25 0 0 1 .166 3.83l-4.31 6.459a5.5 5.5 0 0 0-3.914-1.882l.393-.589l4.942-7.413a2.58 2.58 0 0 0 .236-2.415m-11.605 0a2.58 2.58 0 0 0 .237 2.414l5.336 8.003a5.5 5.5 0 0 0-3.913 1.88L3.55 7.93a3.25 3.25 0 0 1 .164-3.831l.7-.876A3.25 3.25 0 0 1 6.195 2.09M15.423 2a1.074 1.074 0 0 1 .893 1.67L14.764 6h-5.53L7.68 3.67A1.075 1.075 0 0 1 8.575 2z\"/></svg>", "team": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M14.754 10c.966 0 1.75.784 1.75 1.75v4.749a4.501 4.501 0 0 1-9.002 0V11.75c0-.966.783-1.75 1.75-1.75zm-7.623 0a2.7 2.7 0 0 0-.62 1.53l-.01.22v4.749c0 .847.192 1.649.534 2.365Q6.539 18.999 6 19a4 4 0 0 1-4-4.001V11.75a1.75 1.75 0 0 1 1.606-1.744L3.75 10zm9.744 0h3.375c.966 0 1.75.784 1.75 1.75V15a4 4 0 0 1-5.03 3.866c.3-.628.484-1.32.525-2.052l.009-.315V11.75c0-.665-.236-1.275-.63-1.75M12 3a3 3 0 1 1 0 6a3 3 0 0 1 0-6m6.5 1a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0-5m-13 0a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0-5\"/></svg>", "color": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M3.839 5.858c2.94-3.916 9.03-5.055 13.364-2.36c4.28 2.66 5.854 7.777 4.1 12.577c-1.655 4.533-6.016 6.328-9.159 4.048c-1.177-.854-1.634-1.925-1.854-3.664l-.106-.987l-.045-.398c-.123-.934-.311-1.352-.705-1.572c-.535-.298-.892-.305-1.595-.033l-.351.146l-.179.078c-1.014.44-1.688.595-2.541.416l-.2-.047l-.164-.047c-2.789-.864-3.202-4.647-.565-8.157m12.928 4.722a1.25 1.25 0 1 0 2.415-.647a1.25 1.25 0 0 0-2.415.647m.495 3.488a1.25 1.25 0 1 0 2.414-.647a1.25 1.25 0 0 0-2.414.647m-2.474-6.491a1.25 1.25 0 1 0 2.415-.647a1.25 1.25 0 0 0-2.415.647m-.028 8.998a1.25 1.25 0 1 0 2.415-.647a1.25 1.25 0 0 0-2.415.647m-3.497-9.97a1.25 1.25 0 1 0 2.415-.646a1.25 1.25 0 0 0-2.415.646\"/></svg>", "grid": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M8.75 13A2.25 2.25 0 0 1 11 15.25v3.5A2.25 2.25 0 0 1 8.75 21h-3.5A2.25 2.25 0 0 1 3 18.75v-3.5A2.25 2.25 0 0 1 5.25 13zm10 0A2.25 2.25 0 0 1 21 15.25v3.5A2.25 2.25 0 0 1 18.75 21h-3.5A2.25 2.25 0 0 1 13 18.75v-3.5A2.25 2.25 0 0 1 15.25 13zm-10-10A2.25 2.25 0 0 1 11 5.25v3.5A2.25 2.25 0 0 1 8.75 11h-3.5A2.25 2.25 0 0 1 3 8.75v-3.5A2.25 2.25 0 0 1 5.25 3zm10 0A2.25 2.25 0 0 1 21 5.25v3.5A2.25 2.25 0 0 1 18.75 11h-3.5A2.25 2.25 0 0 1 13 8.75v-3.5A2.25 2.25 0 0 1 15.25 3z\"/></svg>", "hanger": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 4.5a1.5 1.5 0 0 0-1.376.9a1 1 0 0 1-1.832-.8q.165-.376.408-.7a3.5 3.5 0 1 1 4.294 5.266a1.3 1.3 0 0 0-.414.293c-.08.092-.08.137-.08.142c0 .037.02.072.052.09l7.543 4.19A2.731 2.731 0 0 1 19.27 19H4.743a2.743 2.743 0 0 1-1.37-5.12L9 10.635a1 1 0 0 1 1 1.732l-5.628 3.247A.743.743 0 0 0 4.743 17H19.27a.731.731 0 0 0 .355-1.37l-7.543-4.191A2.1 2.1 0 0 1 11 9.602c0-1.208.984-1.935 1.64-2.244A1.5 1.5 0 0 0 12 4.5\"/></svg>", "mega": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.212 2.237a.75.75 0 0 0-1.423-.474l-.75 2.249a.75.75 0 0 0 1.423.474zm4.568-.017a.75.75 0 0 1 0 1.06l-2.5 2.5a.75.75 0 1 1-1.06-1.06l2.5-2.5a.75.75 0 0 1 1.06 0m-8.91 1.52a2.325 2.325 0 0 0-3.794.577L3.178 16.56a1.8 1.8 0 0 0 .387 2.09l1.439 1.358a1.8 1.8 0 0 0 1.964.336l1.417-.628a4 4 0 0 0 7.314-3.24l3.42-1.516a2.325 2.325 0 0 0 .758-3.712zm1.457 13.342a2.5 2.5 0 0 1-4.569 2.024zM19 8.249a.75.75 0 0 1 .75-.75h2a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1-.75-.75\"/></svg>", "bag": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M7 5v2H5.5A1.5 1.5 0 0 0 4 8.5V18a4 4 0 0 0 4 4h6.01A4.23 4.23 0 0 1 13 19.25V5c0-.334-.055-.656-.156-.956A1.5 1.5 0 0 1 15.5 5v2h-1v12.25a2.75 2.75 0 1 0 5.5 0V8.5A1.5 1.5 0 0 0 18.5 7H17V5a3 3 0 0 0-5-2.236A3 3 0 0 0 7 5m1.5 0a1.5 1.5 0 1 1 3 0v2h-3z\"/></svg>", "trophy": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M15.254 2a2.25 2.25 0 0 1 2.236 2h1.268a1.75 1.75 0 0 1 1.744 1.606l.006.144v3a3.25 3.25 0 0 1-3.066 3.245l-.21.006a5.76 5.76 0 0 1-4.731 3.95V17.5h1.753a3.25 3.25 0 0 1 3.244 3.066l.006.184v.5a.75.75 0 0 1-.649.743l-.101.007H6.75a.75.75 0 0 1-.744-.648L6 21.25v-.5a3.25 3.25 0 0 1 3.065-3.245l.185-.005H11v-1.549a5.76 5.76 0 0 1-4.729-3.95L6.246 12a3.25 3.25 0 0 1-3.25-3.25v-3c0-.966.784-1.75 1.75-1.75h1.268a2.25 2.25 0 0 1 2.237-2zm3.504 3.5h-1.254v4.983A1.75 1.75 0 0 0 19 8.904l.007-.154v-3a.25.25 0 0 0-.193-.243zM6 5.5H4.746a.25.25 0 0 0-.25.25v3a1.75 1.75 0 0 0 1.505 1.733z\"/></svg>", "hand": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.835 3.161a.8.8 0 0 0 .147-.148h2.562l.035-.001a5 5 0 0 1 .545 0h.038a3.8 3.8 0 0 1 1.646.369a5.23 5.23 0 0 1 2.34 1.822a5.2 5.2 0 0 1 .804 4.348l-3.281-3.237a.75.75 0 0 0-.527-.216h-4.775a.75.75 0 0 0-.423.152l-1.884 1.428a.97.97 0 0 1-1.358-.184a.95.95 0 0 1 .181-1.34zM7.899 14.235l-.014.013l-.974.968l-.013.012a.906.906 0 0 1-1.261-.012a.89.89 0 0 1 0-1.267l.974-.968a.906.906 0 0 1 1.275 0a.89.89 0 0 1 .013 1.254m-.291 1.698a.89.89 0 0 0 .013 1.254c.352.35.923.35 1.275 0l.974-.968a.892.892 0 0 0-.14-1.38a.906.906 0 0 0-1.122.1l-.013.014l-.974.967zM5.5 11.407a.89.89 0 0 1 0 1.267l-.974.968a.906.906 0 0 1-1.275 0a.89.89 0 0 1 0-1.267l.974-.968a.906.906 0 0 1 1.275 0m6.353 5.517a.89.89 0 0 1 0 1.267l-.974.968a.906.906 0 0 1-1.275 0a.89.89 0 0 1-.172-1.028l.001-.002a.9.9 0 0 1 .171-.237l.974-.968a.906.906 0 0 1 1.275 0M5.344 4.83a6.18 6.18 0 0 1 5.112-1.749L7.98 4.958a2.45 2.45 0 0 0-.466 3.448a2.473 2.473 0 0 0 3.454.467l1.684-1.275h4.185l3.507 3.46l.036.04l1.15 1.15a1.439 1.439 0 0 1-1.936 2.124l-.096-.096l-.06-.052l-1.093-1.092a.5.5 0 1 0-.707.707l1.15 1.15q.063.062.128.119l.044.044a1.019 1.019 0 1 1-1.441 1.441l-.17-.169a.5.5 0 0 0-.853.363a.5.5 0 0 0 .147.365l.223.223a.943.943 0 1 1-1.333 1.333h-.001l-.012-.013l-.21-.21a.497.497 0 0 0-.707 0a.5.5 0 0 0 0 .707l.218.219a.96.96 0 0 1-1.35 1.367l-1.431-1.36l.525-.522a1.884 1.884 0 0 0 0-2.677a1.9 1.9 0 0 0-1.429-.552a1.88 1.88 0 0 0-.556-1.42a1.9 1.9 0 0 0-1.428-.552a1.88 1.88 0 0 0-.556-1.419a1.91 1.91 0 0 0-1.844-.489a1.88 1.88 0 0 0-.541-1.085a1.914 1.914 0 0 0-2.514-.158A6.1 6.1 0 0 1 5.344 4.83\"/></svg>", "globe": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M8.904 16.5h6.192C14.476 19.773 13.235 22 12 22c-1.197 0-2.4-2.094-3.038-5.204zh6.192zm-5.838.001h4.306c.364 2.082.983 3.854 1.792 5.093a10.03 10.03 0 0 1-5.952-4.814zm13.563 0h4.305a10.03 10.03 0 0 1-6.097 5.093c.755-1.158 1.344-2.778 1.715-4.681zh4.305zm.302-6.5h4.87a10.05 10.05 0 0 1-.257 5H16.84a29 29 0 0 0 .13-4.344zh4.87zM2.2 10h4.87a28 28 0 0 0 .033 4.42l.057.58H2.456a10.05 10.05 0 0 1-.258-5m6.377 0h6.849a26 26 0 0 1-.037 4.425l-.062.575H8.674a26 26 0 0 1-.132-4.512zh6.849zm6.368-7.424l-.108-.17A10.03 10.03 0 0 1 21.373 8.5h-4.59c-.316-2.416-.957-4.492-1.838-5.923l-.108-.17zm-5.902-.133l.122-.037c-.88 1.351-1.535 3.33-1.883 5.654l-.062.44H2.63a10.03 10.03 0 0 1 6.413-6.057l.122-.037zM12 2.002c1.319 0 2.646 2.542 3.214 6.183l.047.315H8.739C9.28 4.691 10.644 2.002 12 2.002\"/></svg>", "check": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"m8.5 16.586l-3.793-3.793a1 1 0 0 0-1.414 1.414l4.5 4.5a1 1 0 0 0 1.414 0l11-11a1 1 0 0 0-1.414-1.414z\"/></svg>", "menu": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2.753 18h18.5a.75.75 0 0 1 .101 1.493l-.101.007h-18.5a.75.75 0 0 1-.102-1.494zh18.5zm0-6.497h18.5a.75.75 0 0 1 .101 1.493l-.101.007h-18.5a.75.75 0 0 1-.102-1.494zh18.5zm-.001-6.5h18.5a.75.75 0 0 1 .102 1.493l-.102.007h-18.5A.75.75 0 0 1 2.65 5.01zh18.5z\"/></svg>", "mail": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M22 8.608v8.142a3.25 3.25 0 0 1-3.066 3.245L18.75 20H5.25a3.25 3.25 0 0 1-3.245-3.066L2 16.75V8.608l9.652 5.056a.75.75 0 0 0 .696 0zM5.25 4h13.5a3.25 3.25 0 0 1 3.234 2.924L12 12.154l-9.984-5.23a3.25 3.25 0 0 1 3.048-2.919zh13.5z\"/></svg>", "call": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"m7.772 2.439l1.077-.344c1.008-.322 2.086.199 2.518 1.217l.86 2.028c.375.883.167 1.922-.514 2.568L9.82 9.706q.175 1.614 1.084 3.177a8.7 8.7 0 0 0 2.271 2.595l2.276-.76c.862-.287 1.801.044 2.33.821l1.232 1.81c.616.904.505 2.15-.258 2.916l-.818.821c-.814.817-1.976 1.114-3.052.778q-3.808-1.188-7.003-7.053q-3.199-5.875-2.258-9.968c.264-1.148 1.082-2.063 2.15-2.404\"/></svg>", "arrow": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M13.705 4.284A1 1 0 1 0 12.3 5.708L17.67 11H4a1 1 0 1 0 0 2h13.665L12.3 18.285a1 1 0 0 0 1.403 1.424l6.925-6.822a1.25 1.25 0 0 0 0-1.78z\"/></svg>"};
 const who = [
- ['klubb','Idrettslag og klubber','Nytt eller oppusset klubbmerke, felles profil for alle avdelinger og maler frivillige faktisk klarer å bruke.',['Klubbmerke','Avdelinger','Profilhåndbok','Maler']],
+ ['shield','Idrettslag og klubber','Nytt eller oppusset klubbmerke, felles profil for alle avdelinger og maler frivillige faktisk klarer å bruke.',['Klubbmerke','Avdelinger','Profilhåndbok','Maler']],
  ['esport','E-sportlag','Logo som fungerer i 32 piksler og på trøya, pluss alt som trengs for stream og sosiale medier.',['Logo','Maskot','Stream-pakke','Jersey']],
- ['utover','Utøvere','Personlig merke for deg som vil bygge et navn, skaffe sponsorer og selge egne produkter.',['Signaturlogo','Sponsormappe','SoMe-maler','Merch']],
- ['fan','Fanklubber og supportere','Egen identitet for supportergruppa, med skjerf, bannere og tifo som står seg på tribunen.',['Logo','Skjerf','Bannere','Tifo']],
- ['arr','Cuper, løp og stevner','En profil som går igjen fra påmelding til medalje: startnummer, skilt, medaljer og premier.',['Arrangementslogo','Medaljer','Startnummer','Skilting']],
- ['forb','Forbund, kretser og ligaer','Systemer som samler mange klubber, lag og turneringer under ett uttrykk.',['Ligaprofil','Turneringsmerker','Maler']]
+ ['run','Utøvere','Personlig merke for deg som vil bygge et navn, skaffe sponsorer og selge egne produkter.',['Signaturlogo','Sponsormappe','SoMe-maler','Merch']],
+ ['flag','Fanklubber og supportere','Egen identitet for supportergruppa, med skjerf, bannere og tifo som står seg på tribunen.',['Logo','Skjerf','Bannere','Tifo']],
+ ['medal','Cuper, løp og stevner','En profil som går igjen fra påmelding til medalje: startnummer, skilt, medaljer og premier.',['Arrangementslogo','Medaljer','Startnummer','Skilting']],
+ ['team','Forbund, kretser og ligaer','Systemer som samler mange klubber, lag og turneringer under ett uttrykk.',['Ligaprofil','Turneringsmerker','Maler']]
 ];
 const extra = [
  ['Akademier og idrettsskoler','Fotball-, ski- og håndballakademier, idrettslinjer og sommerskoler.'],
@@ -318,15 +312,15 @@ const extra = [
  ['Draktprodusenter og butikker','Hjelp med designforslag til klubbene de leverer til.']
 ];
 const svc = [
- ['Klubbmerke og logo','Nytt merke eller en forsiktig oppussing av det dere har. Med varianter for små flater, broderi og én farge.'],
- ['Visuell profil','Farger, skrifter, former og bildestil, samlet i en profilhåndbok som er lett å slå opp i.'],
- ['Avdelinger og lag','Ett system der hver idrett eller hvert lag får sin farge og sitt navn under samme merke.'],
- ['Drakt og klær','Draktdesign, treningstøy og overtrekk, med filer klare for leverandøren dere bruker.'],
- ['Kampdag og sosiale medier','Maler for kampplakat, resultat, laguttak, nysignering og sponsorinnlegg i Canva eller Figma.'],
- ['Merch og supporterartikler','Skjerf, caps, klistremerker, flagg og kolleksjoner som kan selges i kiosken eller nettbutikken.'],
- ['Arrangement','Profil for cuper og løp: startnummer, medaljer, premier, kart og skilting.'],
- ['Sponsormateriell','Sponsormappe og oppsett som viser hvor sponsorene vises, og hva de får.'],
- ['Nettside','En enkel, rask klubbside som bruker profilen og er lett å oppdatere.']
+ ['shield','Klubbmerke og logo','Nytt merke eller en forsiktig oppussing av det dere har. Med varianter for små flater, broderi og én farge.'],
+ ['color','Visuell profil','Farger, skrifter, former og bildestil, samlet i en profilhåndbok som er lett å slå opp i.'],
+ ['grid','Avdelinger og lag','Ett system der hver idrett eller hvert lag får sin farge og sitt navn under samme merke.'],
+ ['hanger','Drakt og klær','Draktdesign, treningstøy og overtrekk, med filer klare for leverandøren dere bruker.'],
+ ['mega','Kampdag og sosiale medier','Maler for kampplakat, resultat, laguttak, nysignering og sponsorinnlegg i Canva eller Figma.'],
+ ['bag','Merch og supporterartikler','Skjerf, caps, klistremerker, flagg og kolleksjoner som kan selges i kiosken eller nettbutikken.'],
+ ['trophy','Arrangement','Profil for cuper og løp: startnummer, medaljer, premier, kart og skilting.'],
+ ['hand','Sponsormateriell','Sponsormappe og oppsett som viser hvor sponsorene vises, og hva de får.'],
+ ['globe','Nettside','En enkel, rask klubbside som bruker profilen og er lett å oppdatere.']
 ];
 const avd = [['fotball','Fotball'],['handball','Håndball'],['ishockey','Ishockey'],['innebandy','Innebandy'],['ski','Ski'],['sykkel','Sykkel'],['esport','E-sport']];
 const steps = [
@@ -350,12 +344,14 @@ const qa = [
  ['Lager du også draktene?','Jeg designer dem og leverer filer til den leverandøren dere bruker. Selve produksjonen går via leverandøren.']
 ];
 const $ = id => document.getElementById(id);
-$('who').innerHTML = who.map(([i,t,p,tags]) => `<article>${ico[i]}<h3>${t}</h3><p>${p}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('menu').innerHTML = I.menu;
+for (const e of document.querySelectorAll('[data-i]')) e.outerHTML = I[e.dataset.i];
+$('who').innerHTML = who.map(([i,t,p,tags]) => `<article>${I[i]}<h3>${t}</h3><p>${p}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 $('extra').innerHTML = extra.map(([t,p]) => `<li><b>${t}</b>${p}</li>`).join('');
-$('svc').innerHTML = svc.map(([t,p],n) => `<div><b>${String(n+1).padStart(2,'0')}</b><h3>${t}</h3><p>${p}</p></div>`).join('');
+$('svc').innerHTML = svc.map(([i,t,p]) => `<div><b>${I[i]}</b><h3>${t}</h3><p>${p}</p></div>`).join('');
 $('avd').innerHTML = avd.map(([f,n]) => `<figure><img src="assets/hasle/avd-${f}.png" alt="Hasle-Løren-merket for ${n.toLowerCase()}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
 $('steps').innerHTML = steps.map(([t,p,d],n) => `<li style="--w:${(n+1)*20}"><small>${d}</small><h3>${t}</h3><p>${p}</p></li>`).join('');
-$('packs').innerHTML = packs.map(([t,s,l,hot]) => `<div class="pack${hot?' hot':''}"><h3>${t}</h3><small>${s}</small><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="price">Fast pris etter samtale</p></div>`).join('');
+$('packs').innerHTML = packs.map(([t,s,l,hot]) => `<div class="pack${hot?' hot':''}"><h3>${t}</h3><small>${s}</small><ul>${l.map(x=>`<li>${I.check}${x}</li>`).join('')}</ul><p class="price">Fast pris etter samtale</p></div>`).join('');
 $('qa').innerHTML = qa.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 $('f-type').innerHTML = ['Idrettslag eller klubb','E-sportlag','Utøver','Fanklubb eller supportergruppe','Cup, løp eller stevne','Annet'].map(x=>`<option>${x}</option>`).join('');
 
