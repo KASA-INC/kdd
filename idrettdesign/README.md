@@ -14,5 +14,5 @@ npm run deploy
 `npm run deploy` kjører `build.mjs`, som lager `worker.js` med alle filene i mappen, og laster den opp med wrangler. Nye bilder, fonter og sider blir med automatisk.
 
 - Forhåndsvisning lokalt: `npm run dev`
-- Adresse nå: https://idrettdesign.kasaplakater.workers.dev
-- For at idrettdesign.no skal fungere, må domenet legges til i Cloudflare-kontoen. Koble det deretter til workeren under Workers → idrettdesign → Settings → Domains & Routes.
+- Adresser: https://idrettdesign.no (www sendes videre hit) og https://idrettdesign.kasaplakater.workers.dev
+- Domenene er koblet til workeren under Workers → idrettdesign → Settings → Domains & Routes.
