@@ -1,0 +1,31 @@
+;;
+;; Domain:     idrettdesign.no.
+;; DNS-poster for import i Cloudflare: DNS → Records → Import and Export → Import.
+;;
+;; Nettsiden (idrettdesign.no og www) er IKKE med. Cloudflare lager de postene
+;; selv fordi domenene er koblet til workeren «idrettdesign».
+;;
+;; Alt annet peker til webhotellet hos domene.no (185.126.36.19), som tar
+;; e-post og cPanel. Alle poster er «DNS only» (ikke proxied), fordi
+;; e-post (SMTP/IMAP) ikke virker gjennom Cloudflare-proxyen.
+;;
+
+;; A Records – e-post og webhotell
+mail.idrettdesign.no.	1	IN	A	185.126.36.19 ; cf_tags=cf-proxied:false
+webmail.idrettdesign.no.	1	IN	A	185.126.36.19 ; cf_tags=cf-proxied:false
+autoconfig.idrettdesign.no.	1	IN	A	185.126.36.19 ; cf_tags=cf-proxied:false
+autodiscover.idrettdesign.no.	1	IN	A	185.126.36.19 ; cf_tags=cf-proxied:false
+cpanel.idrettdesign.no.	1	IN	A	185.126.36.19 ; cf_tags=cf-proxied:false
+ftp.idrettdesign.no.	1	IN	A	185.126.36.19 ; cf_tags=cf-proxied:false
+
+;; MX Records
+idrettdesign.no.	1	IN	MX	0 mail.idrettdesign.no.
+
+;; SRV Records – automatisk oppsett av e-post i Outlook o.l.
+_autodiscover._tcp.idrettdesign.no.	1	IN	SRV	0 0 443 cpanelemaildiscovery.cpanel.net.
+
+;; TXT Records – SPF, DKIM og DMARC
+;; SPF: «+a» er fjernet, fordi idrettdesign.no nå peker til Cloudflare og ikke til e-posttjeneren.
+idrettdesign.no.	1	IN	TXT	"v=spf1 +mx +ip4:185.126.36.19 include:_spf.spamprotection.no ~all"
+default._domainkey.idrettdesign.no.	1	IN	TXT	"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0QZPCHoZ38UqSlOeJj8EwYFXZAeVCpCne7IMQ3OH1ohdE7VhY0s7uhtM4U+0YIVutIcwBbeISJUwWpyRa06Edk7RkBquilxTYUYqbyMnY/DgTrtM8rgGxZIoChyi5Xvn4y7LWxm5N17+MjPoR19C33nYaJNAQBvekgsuINdB2lZ9zwvdf4yDfs9OFCg/PljPx" "YU8NzFJGR7j6DFxn0m8keVgxZGeLeeKl4zk4d7vbyd91drwXcpCd2SIxNCrYpoX5hudQ9pCxIHGJtjfj93Qx21vCf04rk1ib9J2/j5dccE+K+oJV+U1IkJEsa7Hu7QwLyiGGTe2ld/pJbh9Bsz3XwIDAQAB;"
+_dmarc.idrettdesign.no.	1	IN	TXT	"v=DMARC1; p=none;"
