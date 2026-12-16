@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idrettdesign</title>
+<meta name="claude:search" content="Nettside for en sportsdesigner som lager visuelle identiteter for idrettslag, e-sportlag, utøvere, fanklubber og arrangementer. Siden viser tjenester, målgrupper, et klubbcase, arbeidsprosess, pakker, spørsmål og svar og et kontaktskjema. Mørkt toppfelt med treningsfoto, krem og grønne felt, kraftig bred typografi.">
+<meta name="description" content="Klubbmerker, visuelle profiler, drakter og kampdagsgrafikk for idrettslag, e-sportlag, utøvere og fanklubber.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234BB971'/%3E%3Ctext x='32' y='44' font-family='Arial Black,sans-serif' font-size='34' font-weight='900' text-anchor='middle' fill='%23171719'%3EID%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Zalando Sans";src:url("assets/fonts/ZalandoSans-Variable.ttf") format("truetype");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Zalando Sans Expanded";src:url("assets/fonts/ZalandoSansExpanded-Variable.ttf") format("truetype");font-weight:200 900;font-display:swap}
+:root{color-scheme:light dark;
+--black:#171719;--white:#fff;--green:#4BB971;--green-d:#3A9C5C;
+--bg:light-dark(#fff,#171719);--ink:light-dark(#171719,#fff);--muted:light-dark(#4A4A4F,#C9C9CD);
+--cream:light-dark(#FCFAD7,#24241A);--sand:light-dark(#F2F1EC,#232326);--line:light-dark(#E2E1DC,#34343A);
+--sans:"Zalando Sans",system-ui,sans-serif;--display:"Zalando Sans Expanded","Arial Black",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;margin:0;line-height:1}
+h1{font-size:clamp(38px,5.4vw,78px);letter-spacing:-.02em;line-height:.95}
+h2{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.01em}
+h3{font-size:19px;letter-spacing:-.005em;line-height:1.1}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+section{padding:clamp(56px,9vw,104px) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:clamp(32px,5vw,56px)}
+.head p{max-width:520px;color:var(--muted);font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font:700 16px/1 var(--sans);text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit;border-radius:999px}
+.btn.go{background:var(--green);border-color:var(--green);color:var(--black)}
+.btn:hover{background:var(--green-d);border-color:var(--green-d);color:var(--black)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+/* topp */
+header{position:sticky;top:0;z-index:10;background:var(--black);color:var(--white)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.logo{font:900 20px/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;background:var(--green);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.logo b{font-weight:900}.logo span{color:var(--green)}
+nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+nav a{text-decoration:none}nav a:hover{color:var(--green)}
+#menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer;font:700 15px var(--sans)}
+@media(max-width:860px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--black);flex-direction:column;gap:0;padding:8px clamp(16px,4vw,32px) 20px}
+ nav.open{display:flex}nav a{padding:12px 0;font-size:18px;border-bottom:1px solid #34343A}
+}
+
+/* hero */
+.hero{background:var(--black);color:var(--white);padding:0}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(78vh,720px)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(40px,6vw,80px) clamp(16px,4vw,48px) clamp(40px,6vw,80px) max(clamp(16px,4vw,32px),calc((100vw - 1240px)/2 + 32px))}
+.hero h1 span{color:var(--green)}
+.hero .lead{font-size:clamp(18px,1.8vw,21px);color:#C9C9CD;max-width:520px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:40% center}
+.hero figcaption{position:absolute;left:16px;bottom:16px;background:var(--black);padding:6px 10px;font-size:13px;color:#C9C9CD}
+.strip{background:var(--green);color:var(--black);font:900 clamp(14px,1.6vw,17px)/1 var(--display);text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:16px 0}
+.strip div{display:inline-flex;gap:36px;animation:roll 40s linear infinite;padding-left:36px}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip div{animation:none}}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}.hero figure{aspect-ratio:16/10;order:-1}.hero .txt{padding:40px clamp(16px,4vw,32px) 48px}}
+
+/* hvem */
+#hvem{background:var(--cream)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+@media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.who{grid-template-columns:1fr}}
+.who article{background:var(--cream);padding:28px 24px 30px;display:flex;flex-direction:column;gap:12px}
+.who .ico{width:44px;height:44px}
+.who p{color:var(--muted);font-size:16px}
+.who ul{margin:auto 0 0;padding:12px 0 0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.who li{font-size:13px;font-weight:700;padding:5px 10px;background:var(--bg);border-radius:999px}
+.extra{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;align-items:start}
+.extra h3{font-size:22px}
+.extra ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px 32px}
+.extra li{border-top:2px solid var(--ink);padding-top:12px;font-size:16px;color:var(--muted)}
+.extra li b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+@media(max-width:760px){.extra{grid-template-columns:1fr}}
+
+/* tjenester */
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 48px}
+.svc div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 16px;padding:24px 0;border-top:1px solid var(--line)}
+.svc b{grid-row:span 2;font:900 15px/1.6 var(--display);color:var(--green-d)}
+.svc h3{font-size:18px}
+.svc p{color:var(--muted);font-size:16px}
+
+/* case */
+#arbeid{background:#0000A0;color:#FFFFF5}
+#arbeid .head p{color:#C8C8F0}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.case .badge{background:#FFFFF5;display:grid;place-items:center;padding:clamp(24px,5vw,64px)}
+.case .facts{display:flex;flex-direction:column;gap:22px}
+.case dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin:0;padding:20px 0;border-top:1px solid #4848C0;border-bottom:1px solid #4848C0;font-size:15px}
+.case dt{font-weight:700}.case dd{margin:0;color:#C8C8F0}
+.case ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:#E4E4FA}
+.avd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:12px;margin-top:clamp(24px,4vw,48px)}
+.avd figure{margin:0;background:#FFFFF5;padding:14px 10px 8px}
+.avd figcaption{color:#141E28;font-size:13px;font-weight:700;text-align:center;padding-top:4px}
+.note{margin-top:20px;font-size:14px;color:#C8C8F0}
+@media(max-width:860px){.case{grid-template-columns:1fr}}
+
+/* prosess */
+#prosess{background:var(--black);color:var(--white)}
+#prosess .head p{color:#C9C9CD}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.steps li{background:#232326;padding:24px 20px 28px;display:flex;flex-direction:column;gap:10px;position:relative}
+.steps li::before{content:"";height:6px;background:var(--green);width:calc(var(--w) * 1%);display:block;margin-bottom:10px}
+.steps small{font-size:13px;color:var(--green);font-weight:700}
+.steps p{font-size:15px;color:#C9C9CD}
+@media(max-width:960px){.steps{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}}
+
+/* pakker */
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.pack{border:2px solid var(--ink);padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+.pack.hot{background:var(--green);border-color:var(--green);color:var(--black)}
+.pack small{font-weight:700;font-size:14px}
+.pack ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.pack li{padding-left:22px;position:relative}
+.pack li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.pack .price{margin-top:auto;padding-top:16px;border-top:1px solid currentColor;font-weight:700}
+.addon{margin-top:24px;color:var(--muted);font-size:16px}
+
+/* faq */
+#faq{background:var(--sand)}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 64px}
+details{border-top:2px solid var(--ink)}
+details:last-child{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font:900 26px var(--display);color:var(--green-d)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;color:var(--muted);max-width:640px}
+@media(max-width:760px){.faq{grid-template-columns:1fr}}
+
+/* om */
+#om{background:var(--cream)}
+.about{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.about .t{display:flex;flex-direction:column;gap:18px;max-width:680px}
+.about .t p{font-size:18px}
+@media(max-width:640px){.about{grid-template-columns:1fr}.about img{max-width:220px}}
+
+/* kontakt */
+#kontakt{background:var(--green);color:var(--black)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
+.contact .t{display:flex;flex-direction:column;gap:20px}
+.contact .t p{font-size:19px;max-width:460px}
+.contact .t a{font-weight:700;font-size:19px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px/1.4 var(--sans);padding:13px 14px;border:2px solid var(--black);background:#fff;color:#171719;border-radius:0;min-height:52px;width:100%}
+textarea{min-height:130px;resize:vertical}
+form .btn{grid-column:1/-1;justify-self:start;background:var(--black);color:#fff;border-color:var(--black)}
+form .btn:hover{background:#fff;color:var(--black);border-color:var(--black)}
+#svar{grid-column:1/-1;font-weight:700;font-size:15px}
+@media(max-width:760px){.contact,form{grid-template-columns:1fr}}
+
+footer{background:var(--black);color:#C9C9CD;padding:32px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top"><i></i><b>Idrett<span>design</span></b></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Meny</button>
+  <nav id="nav">
+   <a href="#hvem">For hvem</a><a href="#tjenester">Tjenester</a><a href="#arbeid">Arbeid</a><a href="#prosess">Prosess</a><a href="#pakker">Pakker</a><a href="#om">Om</a><a href="#kontakt">Kontakt</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="grid">
+  <div class="txt">
+   <h1>Identitet for <span>idretten</span></h1>
+   <p class="lead">Klubbmerker, visuelle profiler, drakter og kampdagsgrafikk for idrettslag, e-sportlag, utøvere og fanklubber. Laget for å fungere like godt på brystet som på Instagram.</p>
+   <div class="row"><a class="btn go" href="#kontakt">Fortell om laget ditt</a><a class="btn" href="#arbeid">Se arbeid</a></div>
+  </div>
+  <figure><img src="assets/hasle/hero.jpg" alt="Unge utøvere i røde og blå treningsdresser varmer opp på kunstgressbane i kveldslys"><figcaption>Fra profilarbeidet for Hasle-Løren</figcaption></figure>
+ </div>
+</section>
+<div class="strip" aria-hidden="true"><div>
+ <span>Klubbmerker</span><span>Visuelle profiler</span><span>Drakter</span><span>Kampdagsgrafikk</span><span>E-sport</span><span>Utøverlogoer</span><span>Supporterprofiler</span><span>Cuper og løp</span>
+ <span>Klubbmerker</span><span>Visuelle profiler</span><span>Drakter</span><span>Kampdagsgrafikk</span><span>E-sport</span><span>Utøverlogoer</span><span>Supporterprofiler</span><span>Cuper og løp</span>
+</div></div>
+
+<section id="hvem">
+ <div class="wrap">
+  <div class="head"><h2>For hvem</h2><p>Fra grasrotklubben med frivillige styremedlemmer til e-sportlaget som skal se proft ut på stream.</p></div>
+  <div class="who" id="who"></div>
+  <div class="extra">
+   <h3>Også aktuelt</h3>
+   <ol id="extra"></ol>
+  </div>
+ </div>
+</section>
+
+<section id="tjenester">
+ <div class="wrap">
+  <div class="head"><h2>Tjenester</h2><p>Alt kan bestilles hver for seg, men fungerer best som ett system der merket, fargene og malene henger sammen.</p></div>
+  <div class="svc" id="svc"></div>
+ </div>
+</section>
+
+<section id="arbeid">
+ <div class="wrap">
+  <div class="head"><h2>Hasle-Løren</h2><p>Mitt lokale idrettslag hadde en fin logo, men den ble gjengitt forskjellig på hver flate. Jeg har ryddet og utvidet profilen for den digitale tiden.</p></div>
+  <div class="case">
+   <div class="badge"><img src="assets/hasle/merke.png" alt="Hasle-Lørens klubbmerke: skjold i rødt, hvitt og blått med gullkant"></div>
+   <div class="facts">
+    <h3>Kjent merke, nå i én versjon</h3>
+    <p>Formen, rødt og blått og båndet er beholdt. Det nye er at det finnes én riktig versjon, med faste fargenyanser og et system som gjør det enkelt for frivillige å lage plakater og innlegg.</p>
+    <ul>
+     <li>Ett klubbmerke med hvite, svarte og ensfargede utgaver</li>
+     <li>Faste farger: klubbrød, klubbblå, gull og kullsvart</li>
+     <li>Egen farge for hver avdeling, samme oppsett</li>
+     <li>Former hentet fra merket, til mønstre og maler</li>
+    </ul>
+    <dl><dt>Leveranse</dt><dd>Visuell profil</dd><dt>År</dt><dd>2026</dd><dt>Status</dt><dd>Skisseprosjekt, under utvikling</dd></dl>
+   </div>
+  </div>
+  <div class="avd" id="avd"></div>
+  <p class="note">E-sport er ikke en avdeling i klubben i dag. Den er med for å vise hvor enkelt profilen kan utvides.</p>
+ </div>
+</section>
+
+<section id="prosess">
+ <div class="wrap">
+  <div class="head"><h2>Slik jobber jeg</h2><p>Et klubbmerke tilhører medlemmene. Derfor er historien og menneskene rundt laget med fra første dag, ikke bare styret.</p></div>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<section id="pakker">
+ <div class="wrap">
+  <div class="head"><h2>Pakker</h2><p>Tre utgangspunkt som dekker det de fleste trenger. Alt kan tilpasses, og du får et fast pristilbud før vi starter.</p></div>
+  <div class="packs" id="packs"></div>
+  <p class="addon">Tillegg: drakt- og klesdesign, merch, nettside, jubileumsmerke, arrangementsprofil og løpende designhjelp per sesong.</p>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap faq">
+  <h2>Spørsmål og svar</h2>
+  <div id="qa"></div>
+ </div>
+</section>
+
+<section id="om">
+ <div class="wrap about">
+  <img src="assets/kristian.jpg" alt="Portrett av Kristian Dalen">
+  <div class="t">
+   <h2>Kristian Dalen</h2>
+   <p>Grafisk designer i Oslo med bakgrunn fra visuelle identiteter, digitale produkter og kampanjer. Idrettdesign er den delen av arbeidet mitt som handler om idretten: merkene folk bærer på brystet, fargene på tribunen og grafikken som skal ut før kampstart.</p>
+   <p>Jeg jobber direkte med deg, uten mellomledd, og leverer filer og maler som klubben eier og kan bruke selv.</p>
+  </div>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="wrap contact">
+  <div class="t">
+   <h2>Fortell om laget ditt</h2>
+   <p>Hva heter dere, hva driver dere med, og hva trenger dere? Jeg svarer innen to virkedager med forslag til neste steg.</p>
+   <a href="mailto:kristiandalen84@gmail.com">kristiandalen84@gmail.com</a>
+   <a href="tel:+4797069333">970 69 333</a>
+  </div>
+  <form id="form">
+   <label>Navn<input id="f-navn" name="navn" autocomplete="name" required></label>
+   <label>Lag eller organisasjon<input id="f-lag" name="lag" autocomplete="organization"></label>
+   <label>Hva er dere?<select id="f-type" name="type"></select></label>
+   <label>E-post<input id="f-epost" name="epost" type="email" autocomplete="email" required></label>
+   <label class="full">Hva trenger dere?<textarea id="f-tekst" name="tekst" placeholder="For eksempel nytt klubbmerke til 50-årsjubileet, eller logo og stream-grafikk til e-sportlaget."></textarea></label>
+   <button class="btn" type="submit">Lag e-post</button>
+   <p id="svar" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Idrettdesign · Kristian Dalen · Oslo</span><span>idrettdesign.no</span></div></footer>
+
+<script>
+{
+const ico = {
+ klubb:'<svg class="ico" viewBox="0 0 44 44"><path d="M6 4h32v20L22 40 6 24z" fill="var(--green)"/><path d="M6 17h32" stroke="currentColor" stroke-width="3"/></svg>',
+ esport:'<svg class="ico" viewBox="0 0 44 44"><rect x="3" y="13" width="38" height="20" rx="10" fill="var(--green)"/><path d="M13 19v8M9 23h8" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="21" r="2.4" fill="currentColor"/><circle cx="34" cy="25" r="2.4" fill="currentColor"/></svg>',
+ utover:'<svg class="ico" viewBox="0 0 44 44"><circle cx="26" cy="8" r="5" fill="var(--green)"/><path d="M8 40l8-12 6 4 4-12 8 6M14 20l8-4 6 4" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+ fan:'<svg class="ico" viewBox="0 0 44 44"><path d="M8 4v38" stroke="currentColor" stroke-width="3"/><path d="M10 6h28l-6 9 6 9H10z" fill="var(--green)"/></svg>',
+ arr:'<svg class="ico" viewBox="0 0 44 44"><path d="M14 2l8 14 8-14" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="22" cy="28" r="13" fill="var(--green)"/><circle cx="22" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
+ forb:'<svg class="ico" viewBox="0 0 44 44"><rect x="4" y="4" width="16" height="16" fill="var(--green)"/><rect x="24" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"/><rect x="24" y="24" width="16" height="16" fill="var(--green)"/></svg>'
+};
+const who = [
+ ['klubb','Idrettslag og klubber','Nytt eller oppusset klubbmerke, felles profil for alle avdelinger og maler frivillige faktisk klarer å bruke.',['Klubbmerke','Avdelinger','Profilhåndbok','Maler']],
+ ['esport','E-sportlag','Logo som fungerer i 32 piksler og på trøya, pluss alt som trengs for stream og sosiale medier.',['Logo','Maskot','Stream-pakke','Jersey']],
+ ['utover','Utøvere','Personlig merke for deg som vil bygge et navn, skaffe sponsorer og selge egne produkter.',['Signaturlogo','Sponsormappe','SoMe-maler','Merch']],
+ ['fan','Fanklubber og supportere','Egen identitet for supportergruppa, med skjerf, bannere og tifo som står seg på tribunen.',['Logo','Skjerf','Bannere','Tifo']],
+ ['arr','Cuper, løp og stevner','En profil som går igjen fra påmelding til medalje: startnummer, skilt, medaljer og premier.',['Arrangementslogo','Medaljer','Startnummer','Skilting']],
+ ['forb','Forbund, kretser og ligaer','Systemer som samler mange klubber, lag og turneringer under ett uttrykk.',['Ligaprofil','Turneringsmerker','Maler']]
+];
+const extra = [
+ ['Akademier og idrettsskoler','Fotball-, ski- og håndballakademier, idrettslinjer og sommerskoler.'],
+ ['Treningssentre og haller','Padel-, klatre-, crossfit- og kampsportsentre som konkurrerer om medlemmer.'],
+ ['Bedriftsidrett og russelag','Lag som vil ha drakt og merke til én sesong, men vil se ordentlige ut.'],
+ ['Jubileer','50 eller 100 år er en god anledning til jubileumsmerke, drakt og bok.'],
+ ['Sportspodkaster og kanaler','Logo, cover og grafikk for dem som snakker om idretten.'],
+ ['Draktprodusenter og butikker','Hjelp med designforslag til klubbene de leverer til.']
+];
+const svc = [
+ ['Klubbmerke og logo','Nytt merke eller en forsiktig oppussing av det dere har. Med varianter for små flater, broderi og én farge.'],
+ ['Visuell profil','Farger, skrifter, former og bildestil, samlet i en profilhåndbok som er lett å slå opp i.'],
+ ['Avdelinger og lag','Ett system der hver idrett eller hvert lag får sin farge og sitt navn under samme merke.'],
+ ['Drakt og klær','Draktdesign, treningstøy og overtrekk, med filer klare for leverandøren dere bruker.'],
+ ['Kampdag og sosiale medier','Maler for kampplakat, resultat, laguttak, nysignering og sponsorinnlegg i Canva eller Figma.'],
+ ['Merch og supporterartikler','Skjerf, caps, klistremerker, flagg og kolleksjoner som kan selges i kiosken eller nettbutikken.'],
+ ['Arrangement','Profil for cuper og løp: startnummer, medaljer, premier, kart og skilting.'],
+ ['Sponsormateriell','Sponsormappe og oppsett som viser hvor sponsorene vises, og hva de får.'],
+ ['Nettside','En enkel, rask klubbside som bruker profilen og er lett å oppdatere.']
+];
+const avd = [['fotball','Fotball'],['handball','Håndball'],['ishockey','Ishockey'],['innebandy','Innebandy'],['ski','Ski'],['sykkel','Sykkel'],['esport','E-sport']];
+const steps = [
+ ['Samtale','Vi snakker om laget, historien, ambisjonene og hva som ikke fungerer i dag.','1 møte'],
+ ['Kartlegging','Jeg samler inn alt dere har av merker, drakter og innlegg, og ser på hva medlemmene er glade i.','1–2 uker'],
+ ['Skisser','To til tre retninger, vist på drakt, plakat og mobil, ikke bare på hvitt ark.','2–3 uker'],
+ ['Forankring','Valgt retning presenteres for styret, og ved behov for medlemmer og supportere før den låses.','1–2 uker'],
+ ['Levering','Ferdige filer, profilhåndbok og maler, og en gjennomgang med dem som skal bruke dem.','1–2 uker']
+];
+const packs = [
+ ['Utøver','For idrettsutøvere og e-sportspillere',['Personlig logo og signatur','Farger og skrifter','Maler til sosiale medier','Enkel sponsormappe'],false],
+ ['Lag','For e-sportlag, fanklubber og mindre klubber',['Logo med varianter','Kort profilhåndbok','Kampdagsmaler','Drakt- eller merchforslag'],true],
+ ['Klubb','For idrettslag med flere avdelinger',['Klubbmerke eller oppussing','Full profilhåndbok','Avdelingssystem','Malbibliotek for frivillige','Opplæring av styret'],false]
+];
+const qa = [
+ ['Hvem eier merket når vi er ferdige?','Dere gjør. Rettighetene overføres når prosjektet er betalt, og dere får alle kildefiler.'],
+ ['Kan dere bare pusse opp merket vi har?','Ja, og ofte er det det beste. Mange merker er gode, men gjengis forskjellig fra flate til flate. En opprydning gir ett riktig merke uten at medlemmene mister det de kjenner.'],
+ ['Hvordan får vi medlemmene med på et nytt merke?','Ved å vise dem hvorfor, og ta dem med tidlig. Jeg kan lage materiale til årsmøte og en presentasjon som forklarer valgene.'],
+ ['Vi er en liten klubb med lite penger. Hva gjør vi?','Start med det viktigste: merket og noen få maler. Mange klubber knytter en ny profil til et jubileum, en ny draktavtale eller en søknad til en lokal stiftelse.'],
+ ['Hvor lang tid tar det?','En utøverpakke tar ofte to til fire uker. En full klubbprofil tar gjerne to til tre måneder, mest fordi forankringen i klubben tar tid.'],
+ ['Lager du også draktene?','Jeg designer dem og leverer filer til den leverandøren dere bruker. Selve produksjonen går via leverandøren.']
+];
+const $ = id => document.getElementById(id);
+$('who').innerHTML = who.map(([i,t,p,tags]) => `<article>${ico[i]}<h3>${t}</h3><p>${p}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('extra').innerHTML = extra.map(([t,p]) => `<li><b>${t}</b>${p}</li>`).join('');
+$('svc').innerHTML = svc.map(([t,p],n) => `<div><b>${String(n+1).padStart(2,'0')}</b><h3>${t}</h3><p>${p}</p></div>`).join('');
+$('avd').innerHTML = avd.map(([f,n]) => `<figure><img src="assets/hasle/avd-${f}.png" alt="Hasle-Løren-merket for ${n.toLowerCase()}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
+$('steps').innerHTML = steps.map(([t,p,d],n) => `<li style="--w:${(n+1)*20}"><small>${d}</small><h3>${t}</h3><p>${p}</p></li>`).join('');
+$('packs').innerHTML = packs.map(([t,s,l,hot]) => `<div class="pack${hot?' hot':''}"><h3>${t}</h3><small>${s}</small><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="price">Fast pris etter samtale</p></div>`).join('');
+$('qa').innerHTML = qa.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+$('f-type').innerHTML = ['Idrettslag eller klubb','E-sportlag','Utøver','Fanklubb eller supportergruppe','Cup, løp eller stevne','Annet'].map(x=>`<option>${x}</option>`).join('');
+
+const menu = $('menu'), nav = $('nav');
+menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
+
+$('form').addEventListener('submit', e => {
+ e.preventDefault();
+ const v = k => $('f-' + k).value.trim();
+ const body = `Navn: ${v('navn')}\nLag: ${v('lag')}\nType: ${v('type')}\nE-post: ${v('epost')}\n\n${v('tekst')}`;
+ location.href = 'mailto:kristiandalen84@gmail.com?subject=' + encodeURIComponent('Forespørsel fra idrettdesign.no: ' + (v('lag') || v('navn'))) + '&body=' + encodeURIComponent(body);
+ $('svar').textContent = 'E-posten åpnes i e-postprogrammet ditt. Åpnes den ikke? Send til kristiandalen84@gmail.com.';
+});
+}
+</script>
+</body>
+</html>
