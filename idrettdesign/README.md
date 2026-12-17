@@ -1,6 +1,6 @@
-# idrettdesign.no
+# IF Dalen (idrettdesign.no)
 
-Nettstedet er ren HTML og CSS i denne mappen. Det publiseres som en Cloudflare Worker som heter `idrettdesign`.
+Nettstedet for IF Dalen – Identitetsforeningen Dalen – er ren HTML og CSS i denne mappen. Logoen er en plassholder i `assets/logo.svg` (og `assets/favicon.svg`): bytt ut filene med den ferdige logoen. Det publiseres som en Cloudflare Worker som heter `idrettdesign`.
 
 ## Publisere
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" role="img" aria-label="IF Dalen">
+  <!-- PLASSHOLDER: bytt ut denne filen med den ferdige logoen. Vises på mørk bunn i toppmenyen. -->
+  <path d="M2 2h40v29L22 46 2 31z" fill="#FF3325"/>
+  <text x="22" y="27" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="17" fill="#151525">IF</text>
+  <text x="54" y="33" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="25" letter-spacing="-.5" fill="#FFFFFF">DALEN</text>
+</svg>

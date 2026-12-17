@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Idrettdesign</title>
-<meta name="claude:search" content="Nettside for en sportsdesigner som lager visuelle identiteter for idrettslag, e-sportlag, utøvere, fanklubber og arrangementer. Fullbredde treningsfoto med stor animert tekst, avrundede kort i bento-rutenett, tjenester, klubbcase, en sammenligning av designer og KI, prosess, pakker, spørsmål og svar og kontaktskjema. Mørkeblått, rødt, blått og ferskenkrem.">
+<title>IF Dalen – Identitetsforeningen Dalen</title>
+<meta name="claude:search" content="Nettside for IF Dalen (Identitetsforeningen Dalen), en sportsdesigner som lager visuelle identiteter for idrettslag, e-sportlag, utøvere, fanklubber og arrangementer. Fullbredde treningsfoto med stor animert tekst, avrundede kort i bento-rutenett, tjenester, klubbcase, en sammenligning av designer og KI, prosess, pakker, spørsmål og svar og kontaktskjema. Mørkeblått, rødt, blått og ferskenkrem.">
 <!-- Ikoner: Fluent UI System Icons (Microsoft, MIT-lisens) via Iconify -->
 <meta name="description" content="Klubbmerker, visuelle profiler, drakter og kampdagsgrafikk for idrettslag, e-sportlag, utøvere og fanklubber.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#151525">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF3325'/%3E%3Cpath d='M16 14h32v22L32 52 16 36z' fill='%23151525'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:"Zalando Sans";src:url("assets/fonts/ZalandoSans-Variable.ttf") format("truetype");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Zalando Sans Expanded";src:url("assets/fonts/ZalandoSansExpanded-Variable.ttf") format("truetype");font-weight:200 900;font-display:swap}
@@ -47,9 +47,9 @@ section{padding:clamp(64px,10vw,128px) 0}
 /* meny: flytende pille */
 header{position:fixed;top:14px;left:0;right:0;z-index:20;pointer-events:none}
 .bar{pointer-events:auto;max-width:1280px;margin:0 auto;width:calc(100% - 2*clamp(12px,2vw,24px));display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 10px 0 22px;border-radius:999px;background:rgba(21,21,37,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:#fff;transition:background .3s}
-.logo{font:900 18px/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:22px;height:24px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
-.logo span{color:var(--blue)}
+/* Logoen er en egen fil (assets/logo.svg) som kan byttes ut */
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:36px;width:auto}
 nav{display:flex;align-items:center;gap:4px;font-weight:600;font-size:15px}
 nav a{text-decoration:none;padding:10px 14px;border-radius:999px;transition:background .2s}
 nav a:hover{background:rgba(255,255,255,.12)}
@@ -287,7 +287,7 @@ h2 .w>span{display:inline-block;transform:translateY(115%);transition:transform 
 
 <header>
  <div class="bar">
-  <a class="logo" href="#top"><i></i><b>Idrett<span>design</span></b></a>
+  <a class="logo" href="#top"><img src="assets/logo.svg" alt="IF Dalen"></a>
   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Meny"></button>
   <nav id="nav">
    <a href="#hvem">For hvem</a><a href="#tjenester">Tjenester</a><a href="#arbeid">Arbeid</a><a href="#prosess">Prosess</a><a href="#pakker">Pakker</a><a href="#om">Om</a><a class="cta" href="#kontakt">Kontakt</a>
@@ -377,7 +377,8 @@ h2 .w>span{display:inline-block;transform:translateY(115%);transition:transform 
   <div class="t rv">
    <span class="tag" style="align-self:flex-start;margin:0">Om</span>
    <h2>Kristian Dalen</h2>
-   <p>Grafisk designer i Oslo med bakgrunn fra visuelle identiteter, digitale produkter og kampanjer. Idrettdesign er den delen av arbeidet mitt som handler om idretten: merkene folk bærer på brystet, fargene på tribunen og grafikken som skal ut før kampstart.</p>
+   <p>Grafisk designer i Oslo med bakgrunn fra visuelle identiteter, digitale produkter og kampanjer. IF Dalen er den delen av arbeidet mitt som handler om idretten: merkene folk bærer på brystet, fargene på tribunen og grafikken som skal ut før kampstart.</p>
+   <p>Navnet er lånt fra idretten. Der IF står for idrettsforening, står IF her for Identitetsforeningen: en forening for klubber, lag og utøvere som vil se ut som seg selv.</p>
    <p>Jeg jobber direkte med deg, uten mellomledd, og leverer filer og maler som klubben eier og kan bruke selv.</p>
   </div>
  </div>
@@ -406,7 +407,7 @@ h2 .w>span{display:inline-block;transform:translateY(115%);transition:transform 
 </section>
 </main>
 
-<footer><div class="wrap"><span>Idrettdesign · Kristian Dalen · Oslo</span><span>idrettdesign.no</span></div></footer>
+<footer><div class="wrap"><span>IF Dalen · Identitetsforeningen Dalen · Kristian Dalen · Oslo</span><span>Stiftet 2026</span></div></footer>
 
 <script>
 {
@@ -501,7 +502,7 @@ $('form').addEventListener('submit', e => {
  e.preventDefault();
  const v = k => $('f-' + k).value.trim();
  const body = `Navn: ${v('navn')}\nLag: ${v('lag')}\nType: ${v('type')}\nE-post: ${v('epost')}\n\n${v('tekst')}`;
- location.href = 'mailto:kristiandalen84@gmail.com?subject=' + encodeURIComponent('Forespørsel fra idrettdesign.no: ' + (v('lag') || v('navn'))) + '&body=' + encodeURIComponent(body);
+ location.href = 'mailto:kristiandalen84@gmail.com?subject=' + encodeURIComponent('Forespørsel til IF Dalen: ' + (v('lag') || v('navn'))) + '&body=' + encodeURIComponent(body);
  $('svar').textContent = 'E-posten åpnes i e-postprogrammet ditt. Åpnes den ikke? Send til kristiandalen84@gmail.com.';
 });
 }
