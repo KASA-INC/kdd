@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IF Dalen – Identitetsforeningen Dalen</title>
-<meta name="claude:search" content="Nettside for IF Dalen (Identitetsforeningen Dalen), en sportsdesigner som lager klubbmerker og visuelle profiler for idrettslag, e-sportlag og utøvere. Fullbredde treningsfoto, to klubbcase (Hasle-Løren og Åmdal/Tokke), tre tjenester etter målgruppe, hvorfor et menneske bør lede arbeidet i stedet for KI, prosess, spørsmål og kontaktskjema. Mørkeblått, rødt, blått og ferskenkrem med avrundede kort.">
+<meta name="claude:search" content="Nettside for IF Dalen (Identitetsforeningen Dalen), en sportsdesigner som lager klubbmerker og visuelle profiler for idrettslag, e-sportlag og utøvere. Fullbredde treningsfoto, et klubbcase, tre tjenester etter målgruppe, hvorfor et menneske bør lede arbeidet i stedet for KI, prosess, spørsmål og kontaktskjema. Mørkeblått, rødt, blått og ferskenkrem med avrundede kort.">
 <!-- Ikoner: Fluent UI System Icons (Microsoft, MIT-lisens) via Iconify -->
 <meta name="description" content="Klubbmerker og visuelle profiler for idrettslag, e-sportlag og utøvere.">
 <meta name="color-scheme" content="light dark">
@@ -78,32 +78,20 @@ nav a.cta{background:var(--red);color:var(--navy);font-weight:700;margin-left:6p
 @media(max-width:800px){.hero small{display:none}}
 
 /* 2 Arbeid */
-/* Hvert case er et panel i klubbens egne farger */
-.proj{border-radius:clamp(28px,4vw,44px);padding:clamp(16px,2.4vw,28px);color:#FFFFF5}
-.proj+.proj{margin-top:20px}
-.proj.hasle{background:#0000A0}
-.proj.amdal{background:#C70031}
+#arbeid{background:#0000A0;color:#FFFFF5}
+#arbeid .kicker{color:#FFC94D}
+#arbeid .head p{color:#D2D2F5}
 .case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
 .badge{background:#FFFFF5;border-radius:var(--r);display:grid;place-items:center;padding:clamp(28px,5vw,64px);min-height:360px}
-.badge.full{padding:0;background:#fff;overflow:hidden}
-.badge.full img{width:100%;height:100%;object-fit:cover}
-.facts{background:rgba(255,255,255,.1);border-radius:var(--r);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px}
-.facts h3{font-size:clamp(28px,3.2vw,44px);line-height:.95}
-.facts .sub{font-weight:700;font-size:18px;color:#fff}
-.facts p{color:rgba(255,255,255,.86)}
-.facts dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:auto 0 0;padding-top:8px;font-size:15px}
-.facts dt{color:rgba(255,255,255,.7)}.facts dd{margin:0;font-weight:700}
+.facts{background:rgba(255,255,255,.08);border-radius:var(--r);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:16px}
+.facts p{color:#E4E4FA}
+.facts dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:auto 0 0;font-size:15px}
+.facts dt{color:#B9B9E8}.facts dd{margin:0;font-weight:700}
 .avd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px}
 .avd figure{margin:0;background:#FFFFF5;border-radius:var(--r-s);padding:14px 10px 8px}
 .avd figcaption{color:#141E28;font-size:13px;font-weight:700;text-align:center;padding-top:4px}
-.insp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
-.insp figure{margin:0;display:flex;flex-direction:column;gap:8px}
-.insp .pic{aspect-ratio:1;border-radius:var(--r-s);overflow:hidden;background:#fff;display:grid;place-items:center}
-.insp .pic img{width:100%;height:100%;object-fit:cover}
-.insp .pic.fit img{object-fit:contain;padding:14%}
-.insp figcaption{font-size:13px;font-weight:700;line-height:1.3;padding:0 4px}
-.note{margin:14px 4px 4px;font-size:14px;color:rgba(255,255,255,.75)}
-@media(max-width:860px){.case{grid-template-columns:1fr}.avd{grid-template-columns:repeat(auto-fill,minmax(min(30%,110px),1fr))}.insp{grid-template-columns:repeat(3,minmax(0,1fr))}.badge.full{min-height:0;aspect-ratio:1}}
+.note{margin-top:16px;font-size:14px;color:#B9B9E8}
+@media(max-width:860px){.case{grid-template-columns:1fr}.avd{grid-template-columns:repeat(auto-fill,minmax(min(30%,110px),1fr))}}
 
 /* 3 Tjenester */
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -242,35 +230,17 @@ h1 .w>span,h2 .w>span{display:inline-block;transform:translateY(115%);transition
 <!-- 2 Bevis -->
 <section id="arbeid">
  <div class="wrap">
-  <div class="head rv"><div><span class="kicker">Utvalgt arbeid</span><h2>To klubber, to utgangspunkt</h2></div><p>Den ene hadde et godt merke som trengte orden. Den andre trenger et nytt merke som hører hjemme i bygda.</p></div>
-
-  <article class="proj hasle">
-   <div class="case">
-    <div class="badge rv im"><img src="assets/hasle/merke.png" alt="Hasle-Lørens klubbmerke: skjold i rødt, hvitt og blått med gullkant"></div>
-    <div class="facts rv">
-     <h3>Hasle-Løren</h3>
-     <p class="sub">Kjent merke, nå i én versjon</p>
-     <p>Merket ble gjengitt forskjellig på hver flate. Formen, fargene og båndet er beholdt. Det nye er faste fargenyanser, varianter for alle flater og en egen farge for hver avdeling, slik at frivillige enkelt kan lage plakater og innlegg.</p>
-     <dl><dt>Leveranse</dt><dd>Visuell profil</dd><dt>År</dt><dd>2026</dd><dt>Status</dt><dd>Skisseprosjekt, under utvikling</dd></dl>
-    </div>
+  <div class="head rv"><div><span class="kicker">Utvalgt arbeid</span><h2>Hasle-Løren</h2></div><p>Et kjent klubbmerke som ble gjengitt forskjellig på hver flate. Nå finnes det i én riktig versjon, med et system hele klubben kan bruke.</p></div>
+  <div class="case">
+   <div class="badge rv im"><img src="assets/hasle/merke.png" alt="Hasle-Lørens klubbmerke: skjold i rødt, hvitt og blått med gullkant"></div>
+   <div class="facts rv">
+    <h3>Kjent merke, nå i én versjon</h3>
+    <p>Formen, fargene og båndet er beholdt. Det nye er faste fargenyanser, varianter for alle flater og en egen farge for hver avdeling, slik at frivillige enkelt kan lage plakater og innlegg.</p>
+    <dl><dt>Leveranse</dt><dd>Visuell profil</dd><dt>År</dt><dd>2026</dd><dt>Status</dt><dd>Skisseprosjekt, under utvikling</dd></dl>
    </div>
-   <div class="avd" id="avd"></div>
-   <p class="note">E-sport er ikke en avdeling i klubben i dag. Den er med for å vise hvor enkelt profilen kan utvides.</p>
-  </article>
-
-  <article class="proj amdal">
-   <div class="case">
-    <div class="badge full rv im"><img src="assets/amdal/skisser.jpg" alt="Skisser til nytt merke for Åmdal/Tokke: bjørn som hel figur, hode og labb, i sirkel og skjold, i rødt og blått"></div>
-    <div class="facts rv">
-     <h3>Åmdal/Tokke</h3>
-     <p class="sub">Et merke som hører hjemme i bygda</p>
-     <p>En liten bygdeklubb i Vest-Telemark trenger et merke som fungerer på drakta, på mobilskjermen og på klubbhuset. Dagens logo er bred, med tynne streker og bare i svart og hvitt, og har ingen kobling til bygda.</p>
-     <p>Bjørnen i kommunevåpenet var startpunktet. Den er prøvd hel, som hode og som labb, i sirkel og skjold, og de mest lovende skissene er testet i flere fargekombinasjoner.</p>
-     <dl><dt>Leveranse</dt><dd>Visuell profil</dd><dt>År</dt><dd>2026</dd><dt>Status</dt><dd>Under utvikling</dd></dl>
-    </div>
-   </div>
-   <div class="insp" id="insp"></div>
-  </article>
+  </div>
+  <div class="avd" id="avd"></div>
+  <p class="note">E-sport er ikke en avdeling i klubben i dag. Den er med for å vise hvor enkelt profilen kan utvides.</p>
  </div>
 </section>
 
@@ -380,16 +350,7 @@ const qa = [
  ['Hvor lang tid tar det?','En utøverpakke tar ofte to til fire uker. En full klubbprofil tar gjerne to til tre måneder, mest fordi forankringen i klubben tar tid.'],
  ['Lager du også draktene?','Jeg designer dem og leverer filer til den leverandøren dere bruker. Selve produksjonen går via leverandøren.']
 ];
-const insp = [
- ['dagens-logo.png','Dagens logo','fit','Dagens logo for Åmdal/Tokke Fotballklubb: liggende, tynne streker i svart'],
- ['kommunevapen.svg','Kommunevåpenet','fit','Tokke kommunevåpen med bjørn'],
- ['fjell.jpg','Fjellformene','','Fjell ved Dalen'],
- ['drake.jpg','Dragene på Dalen Hotel','','Dragehode på taket til Dalen Hotel'],
- ['stavkyrkje.jpg','Eidsborg stavkirke','','Eidsborg stavkirke'],
- ['victoria.jpg','Dampbåten Victoria','','Dampbåten Victoria']
-];
 const $ = id => document.getElementById(id);
-$('insp').innerHTML = insp.map(([f,t,k,alt]) => `<figure class="rv sc"><div class="pic ${k}"><img src="assets/amdal/${f}" alt="${alt}" loading="lazy"></div><figcaption>${t}</figcaption></figure>`).join('');
 $('offers').innerHTML = offers.map(([i,t,p,l]) => `<div class="offer rv sc"><span class="ic">${I[i]}</span><h3>${t}</h3><p>${p}</p><ul>${l.map(x=>`<li>${I.check}${x}</li>`).join('')}</ul><p class="price">Fast pris etter samtale</p></div>`).join('');
 $('also').innerHTML = also.map(x => `<li>${x}</li>`).join('');
 $('why').innerHTML = why.map(([i,t,p]) => `<div class="rv sc"><span class="ic">${I[i]}</span><h3>${t}</h3><p>${p}</p></div>`).join('');
