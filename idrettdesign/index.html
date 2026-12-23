@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IF Dalen – Identitetsforeningen Dalen</title>
-<meta name="claude:search" content="Nettside for IF Dalen (Identitetsforeningen Dalen), en sportsdesigner som lager klubbmerker og visuelle profiler for idrettslag, e-sportlag og utøvere. Fullbredde treningsfoto, et klubbcase, tre tjenester etter målgruppe, hvorfor et menneske bør lede arbeidet i stedet for KI, prosess, spørsmål og kontaktskjema. Mørkeblått, rødt, blått og ferskenkrem med avrundede kort.">
+<title>Dalen IF – Dalen Identitetsforening</title>
+<meta name="claude:search" content="Nettside for Dalen IF (Dalen Identitetsforening), en sportsdesigner som lager klubbmerker og visuelle profiler for idrettslag, e-sportlag og utøvere. Fullbredde treningsfoto, et klubbcase, tre tjenester etter målgruppe, hvorfor et menneske bør lede arbeidet i stedet for KI, prosess, spørsmål og kontaktskjema. Mørkeblått, rødt, blått og ferskenkrem med avrundede kort.">
 <!-- Ikoner: Fluent UI System Icons (Microsoft, MIT-lisens) via Iconify -->
 <meta name="description" content="Klubbmerker og visuelle profiler for idrettslag, e-sportlag og utøvere.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#151525">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:"Zalando Sans";src:url("assets/fonts/ZalandoSans-Variable.ttf") format("truetype");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Zalando Sans Expanded";src:url("assets/fonts/ZalandoSansExpanded-Variable.ttf") format("truetype");font-weight:200 900;font-display:swap}
 :root{color-scheme:light dark;
---navy:#151525;--red:#FF3325;--blue:#1984DA;--white:#fff;
---bg:light-dark(#fff,#151525);--ink:light-dark(#151525,#fff);--muted:light-dark(#55556A,#B9B9CC);
---soft:light-dark(#FFEEDD,#202036);--card:light-dark(#fff,#24243C);
+--black:#000;--red:#FE2851;--blue:#0050FE;--cream:#FFF1EF;
+--bg:light-dark(#FFF1EF,#000);--ink:light-dark(#000,#FFF1EF);--muted:light-dark(rgba(0,0,0,.66),rgba(255,241,239,.72));
+--soft:light-dark(rgba(0,0,0,.05),rgba(255,241,239,.07));--card:light-dark(#FFF1EF,rgba(255,241,239,.07));
 --r:28px;--r-s:18px;--ease:cubic-bezier(.16,.8,.2,1);
 --sans:"Zalando Sans",system-ui,sans-serif;--display:"Zalando Sans Expanded","Arial Black",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -43,54 +43,54 @@ section{padding:clamp(72px,10vw,128px) 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;font:700 16px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;border-radius:999px;transition:transform .2s}
 .btn .i{width:20px;height:20px}
 .btn:hover{transform:translateY(-2px)}
-.btn.red{background:var(--red);color:var(--navy)}
-.btn.ghost{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn.red{background:var(--red);color:var(--black)}
+.btn.ghost{background:rgba(255,241,239,.14);color:var(--cream);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* Meny */
 header{position:fixed;top:14px;left:0;right:0;z-index:20;pointer-events:none}
-.bar{pointer-events:auto;max-width:1200px;margin:0 auto;width:calc(100% - 2*clamp(12px,2vw,24px));display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 10px 0 20px;border-radius:999px;background:rgba(21,21,37,.78);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:#fff}
+.bar{pointer-events:auto;max-width:1200px;margin:0 auto;width:calc(100% - 2*clamp(12px,2vw,24px));display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 10px 0 20px;border-radius:999px;background:rgba(0,0,0,.78);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:var(--cream)}
 /* Logoen er en egen fil (assets/logo.svg) som kan byttes ut */
 .logo{display:flex;align-items:center;text-decoration:none}
-.logo img{height:48px;width:auto}
+.logo img{height:52px;width:auto}
 nav{display:flex;align-items:center;gap:4px;font-weight:600;font-size:15px}
 nav a{text-decoration:none;padding:10px 14px;border-radius:999px}
-nav a:hover{background:rgba(255,255,255,.12)}
-nav a.cta{background:var(--red);color:var(--navy);font-weight:700;margin-left:6px}
-#menu{display:none;background:rgba(255,255,255,.12);border:0;color:inherit;width:46px;height:46px;border-radius:50%;cursor:pointer;padding:9px}
+nav a:hover{background:rgba(255,241,239,.12)}
+nav a.cta{background:var(--red);color:var(--black);font-weight:700;margin-left:6px}
+#menu{display:none;background:rgba(255,241,239,.12);border:0;color:inherit;width:46px;height:46px;border-radius:50%;cursor:pointer;padding:9px}
 @media(max-width:820px){
  #menu{display:grid;place-items:center}
- nav{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border-radius:var(--r);background:rgba(21,21,37,.95)}
+ nav{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border-radius:var(--r);background:rgba(0,0,0,.95)}
  nav.open{display:flex}nav a{padding:14px 16px;font-size:18px}nav a.cta{margin:6px 0 0;text-align:center}
 }
 
 /* 1 Toppfelt */
-.hero{position:relative;min-height:max(600px,92svh);display:flex;align-items:flex-end;color:#fff;background:var(--navy);padding:0;overflow:hidden}
+.hero{position:relative;min-height:max(600px,92svh);display:flex;align-items:flex-end;color:var(--cream);background:var(--black);padding:0;overflow:hidden}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 30%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,21,37,.5) 0%,rgba(21,21,37,0) 28%,rgba(21,21,37,.35) 55%,rgba(21,21,37,.95) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.95) 100%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,6vw,80px);display:flex;flex-direction:column;gap:24px}
-.hero .kicker{color:#fff;opacity:.85;margin:0}
+.hero .kicker{color:var(--cream);opacity:.85;margin:0}
 .hero h1{font-size:clamp(46px,9.6vw,136px);line-height:.88;letter-spacing:-.035em}
 .hero h1 .red{color:var(--red)}
-.hero .lead{font-size:clamp(18px,1.6vw,21px);max-width:560px;color:#E4E4EE}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);max-width:560px;color:rgba(255,241,239,.85)}
 .hero .row{display:flex;flex-wrap:wrap;gap:10px}
 .hero small{position:absolute;right:clamp(16px,3vw,32px);bottom:clamp(40px,6vw,80px);z-index:1;font-size:13px;opacity:.75}
 @media(max-width:800px){.hero small{display:none}}
 
 /* 2 Arbeid */
-#arbeid{background:#0000A0;color:#FFFFF5}
-#arbeid .kicker{color:#FFC94D}
-#arbeid .head p{color:#D2D2F5}
+#arbeid{background:var(--blue);color:var(--cream)}
+#arbeid .kicker{color:var(--cream)}
+#arbeid .head p{color:rgba(255,241,239,.82)}
 .case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
-.badge{background:#FFFFF5;border-radius:var(--r);display:grid;place-items:center;padding:clamp(28px,5vw,64px);min-height:360px}
-.facts{background:rgba(255,255,255,.08);border-radius:var(--r);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:16px}
-.facts p{color:#E4E4FA}
+.badge{background:var(--cream);border-radius:var(--r);display:grid;place-items:center;padding:clamp(28px,5vw,64px);min-height:360px}
+.facts{background:rgba(255,241,239,.08);border-radius:var(--r);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:16px}
+.facts p{color:rgba(255,241,239,.88)}
 .facts dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:auto 0 0;font-size:15px}
-.facts dt{color:#B9B9E8}.facts dd{margin:0;font-weight:700}
+.facts dt{color:rgba(255,241,239,.72)}.facts dd{margin:0;font-weight:700}
 .avd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px}
-.avd figure{margin:0;background:#FFFFF5;border-radius:var(--r-s);padding:14px 10px 8px}
-.avd figcaption{color:#141E28;font-size:13px;font-weight:700;text-align:center;padding-top:4px}
-.note{margin-top:16px;font-size:14px;color:#B9B9E8}
+.avd figure{margin:0;background:var(--cream);border-radius:var(--r-s);padding:14px 10px 8px}
+.avd figcaption{color:#000;font-size:13px;font-weight:700;text-align:center;padding-top:4px}
+.note{margin-top:16px;font-size:14px;color:rgba(255,241,239,.72)}
 @media(max-width:860px){.case{grid-template-columns:1fr}.avd{grid-template-columns:repeat(auto-fill,minmax(min(30%,110px),1fr))}}
 
 /* 3 Tjenester */
@@ -102,10 +102,10 @@ nav a.cta{background:var(--red);color:var(--navy);font-weight:700;margin-left:6p
 .offer>p{color:var(--muted);font-size:16px}
 .offer ul{display:flex;flex-direction:column;gap:10px;margin-top:6px;font-size:16px}
 .offer li{display:flex;gap:10px;align-items:flex-start}
-.offer li .i{flex:none;width:22px;height:22px;padding:3px;border-radius:50%;background:var(--red);color:var(--navy);margin-top:1px}
+.offer li .i{flex:none;width:22px;height:22px;padding:3px;border-radius:50%;background:var(--red);color:var(--black);margin-top:1px}
 .offer .price{margin-top:auto;padding-top:18px;font-weight:700;font-size:15px}
 .also{margin-top:16px;border-radius:var(--r);background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:16px 40px;padding:28px;align-items:center}
-:root:not([data-theme=dark]) .also{background:#F6F6F8}
+:root:not([data-theme=dark]) .also{background:var(--soft)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .also{background:var(--card)}}
 .also h3{font-size:18px}
 .also p{color:var(--muted);font-size:15px;margin-top:6px}
@@ -117,9 +117,9 @@ nav a.cta{background:var(--red);color:var(--navy);font-weight:700;margin-left:6p
 #hvorfor{background:var(--soft)}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .why div{background:var(--card);border-radius:var(--r);padding:28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px 18px}
-.why .ic{grid-row:span 2;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--navy);color:#fff}
-:root:not([data-theme=light]) .why .ic{background:var(--red);color:var(--navy)}
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .why .ic{background:var(--navy);color:#fff}}
+.why .ic{grid-row:span 2;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--blue);color:var(--cream)}
+:root:not([data-theme=light]) .why .ic{background:var(--red);color:var(--black)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .why .ic{background:var(--blue);color:var(--cream)}}
 .why .ic .i{width:28px;height:28px}
 .why p{color:var(--muted);font-size:16px}
 .tool{margin-top:24px;color:var(--muted);font-size:16px;max-width:760px}
@@ -127,13 +127,13 @@ nav a.cta{background:var(--red);color:var(--navy);font-weight:700;margin-left:6p
 @media(max-width:760px){.why{grid-template-columns:1fr}}
 
 /* 5 Prosess */
-#prosess{background:var(--navy);color:#fff}
-#prosess .head p{color:#C5C5D3}
+#prosess{background:var(--black);color:var(--cream)}
+#prosess .head p{color:rgba(255,241,239,.75)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
-.steps li{background:#22223A;border-radius:var(--r);padding:26px 22px;display:flex;flex-direction:column;gap:8px;counter-increment:s}
+.steps li{background:rgba(255,241,239,.08);border-radius:var(--r);padding:26px 22px;display:flex;flex-direction:column;gap:8px;counter-increment:s}
 .steps li::before{content:counter(s);font:900 52px/.8 var(--display);color:var(--red);margin-bottom:20px}
-.steps small{font-size:13px;font-weight:700;color:#9FB7FF}
-.steps p{font-size:15px;color:#C5C5D3}
+.steps small{font-size:13px;font-weight:700;color:var(--red)}
+.steps p{font-size:15px;color:rgba(255,241,239,.75)}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}}
 @media(max-width:600px){.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;padding:20px}.steps li::before{grid-row:span 3;font-size:40px;margin:0}}
 
@@ -161,22 +161,23 @@ details p{padding:0 24px 24px;color:var(--muted);max-width:620px}
 
 /* 8 Kontakt */
 #kontakt{padding-top:0}
-.contact{background:var(--blue);color:var(--navy);border-radius:clamp(28px,4vw,44px);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
+.contact{background:var(--blue);color:var(--cream);border-radius:clamp(28px,4vw,44px);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
 .contact .t{display:flex;flex-direction:column;gap:20px}
 .contact .t p{font-size:19px;max-width:420px}
 .ci{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:18px;text-decoration:none}
-.ci .i{width:44px;height:44px;padding:11px;border-radius:50%;background:var(--navy);color:#fff}
+.ci .i{width:44px;height:44px;padding:11px;border-radius:50%;background:var(--black);color:var(--cream)}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
 label.full{grid-column:1/-1}
-input,select,textarea{font:16px/1.4 var(--sans);padding:15px 18px;border:0;background:rgba(255,255,255,.92);color:#151525;border-radius:16px;min-height:54px;width:100%}
+input,select,textarea{font:16px/1.4 var(--sans);padding:15px 18px;border:0;background:var(--cream);color:#000;border-radius:16px;min-height:54px;width:100%}
 textarea{min-height:130px;resize:vertical}
-form .btn{grid-column:1/-1;justify-self:start;background:var(--navy);color:#fff}
+form .btn{grid-column:1/-1;justify-self:start;background:var(--black);color:var(--cream)}
 #svar{grid-column:1/-1;font-weight:700;font-size:15px}
 @media(max-width:800px){.contact,form{grid-template-columns:1fr}}
 
 footer{padding:0 0 32px;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+footer .vimpel{height:56px;width:auto}
 
 /* Reveal-animasjoner ved scrolling */
 .rv{opacity:0;transform:translateY(48px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
@@ -205,7 +206,7 @@ h1 .w>span,h2 .w>span{display:inline-block;transform:translateY(115%);transition
 
 <header>
  <div class="bar">
-  <a class="logo" href="#top"><img src="assets/logo.svg" alt="IF Dalen"></a>
+  <a class="logo" href="#top"><img src="assets/logo.svg" alt="Dalen IF – Dalen Identitetsforening"></a>
   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Meny"></button>
   <nav id="nav">
    <a href="#arbeid">Arbeid</a><a href="#tjenester">Tjenester</a><a href="#prosess">Prosess</a><a href="#om">Om</a><a class="cta" href="#kontakt">Kontakt</a>
@@ -219,7 +220,7 @@ h1 .w>span,h2 .w>span{display:inline-block;transform:translateY(115%);transition
 <section class="hero">
  <img src="assets/hasle/hero.jpg" alt="Unge utøvere i røde og blå treningsdresser varmer opp på kunstgressbane i kveldslys">
  <div class="wrap">
-  <div class="rv"><span class="kicker">Identitetsforeningen Dalen</span></div>
+  <div class="rv"><span class="kicker">Dalen Identitetsforening</span></div>
   <div class="rv"><h1>Identitet for <span class="red">idretten</span></h1></div>
   <p class="lead rv">Klubbmerker og visuelle profiler for idrettslag, e-sportlag og utøvere. Laget for å fungere like godt på brystet som på mobilen.</p>
   <div class="row rv"><a class="btn red" href="#kontakt">Fortell om laget ditt<span data-i="arrow"></span></a><a class="btn ghost" href="#arbeid">Se arbeid</a></div>
@@ -281,7 +282,7 @@ h1 .w>span,h2 .w>span{display:inline-block;transform:translateY(115%);transition
    <span class="kicker" style="margin:0">Om</span>
    <h2>Kristian Dalen</h2>
    <p>Grafisk designer i Oslo med bakgrunn fra visuelle identiteter, digitale produkter og kampanjer. Jeg jobber direkte med dere, uten mellomledd, og leverer filer og maler som klubben eier og kan bruke selv.</p>
-   <p class="name"><b>Hvorfor IF?</b>Der IF står for idrettsforening, står IF her for Identitetsforeningen: en forening for klubber, lag og utøvere som vil se ut som seg selv.</p>
+   <p class="name"><b>Hvorfor IF?</b>Der IF står for idrettsforening, står IF her for identitetsforening: en forening for klubber, lag og utøvere som vil se ut som seg selv.</p>
   </div>
  </div>
 </section>
@@ -318,7 +319,7 @@ h1 .w>span,h2 .w>span{display:inline-block;transform:translateY(115%);transition
 </section>
 </main>
 
-<footer><div class="wrap"><span>IF Dalen · Identitetsforeningen Dalen · Kristian Dalen · Oslo</span><span>Stiftet 2026</span></div></footer>
+<footer><div class="wrap"><img class="vimpel" src="assets/vimpel.svg" alt="Dalen IF"><span>Dalen IF · Dalen Identitetsforening · Kristian Dalen · Oslo · Stiftet 2026</span></div></footer>
 
 <script>
 {
@@ -397,7 +398,7 @@ $('form').addEventListener('submit', e => {
  e.preventDefault();
  const v = k => $('f-' + k).value.trim();
  const body = `Navn: ${v('navn')}\nLag: ${v('lag')}\nType: ${v('type')}\nE-post: ${v('epost')}\n\n${v('tekst')}`;
- location.href = 'mailto:kristiandalen84@gmail.com?subject=' + encodeURIComponent('Forespørsel til IF Dalen: ' + (v('lag') || v('navn'))) + '&body=' + encodeURIComponent(body);
+ location.href = 'mailto:kristiandalen84@gmail.com?subject=' + encodeURIComponent('Forespørsel til Dalen IF: ' + (v('lag') || v('navn'))) + '&body=' + encodeURIComponent(body);
  $('svar').textContent = 'E-posten åpnes i e-postprogrammet ditt. Åpnes den ikke? Send til kristiandalen84@gmail.com.';
 });
 }
