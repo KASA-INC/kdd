@@ -16,3 +16,10 @@ npm run deploy
 - Forhåndsvisning lokalt: `npm run dev`
 - Adresser: https://idrettdesign.no (www sendes videre hit) og https://idrettdesign.kasaplakater.workers.dev
 - Domenene er koblet til workeren under Workers → idrettdesign → Settings → Domains & Routes.
+
+## SEO
+
+- Tittel, beskrivelse, canonical, delingsbilde (`assets/deling.jpg`, 1200 × 630) og strukturert data (ProfessionalService og FAQPage) ligger i `<head>` i `index.html`.
+- Tjenester, spørsmål og andre lister står som vanlig HTML, så søkemotorer leser dem uten JavaScript.
+- `robots.txt` peker på `sitemap.xml`. Oppdater `lastmod` i sitemap når innholdet endres.
+- Fontene er WOFF2. `favicon.ico` og `apple-touch-icon.png` ligger i roten.
