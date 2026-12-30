@@ -1,0 +1,12 @@
+{
+  "name": "idrettdesign",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "account_id": "7ab0debc5312eaea9dc4ae18bf8df4a5",
+  "workers_dev": true,
+  "find_additional_modules": false,
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.svg", "**/*.css", "**/*.txt", "**/*.xml", "**/*.webmanifest"], "fallthrough": false },
+    { "type": "Data", "globs": ["**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.webp", "**/*.ttf", "**/*.woff2", "**/*.ico"], "fallthrough": false }
+  ]
+}
