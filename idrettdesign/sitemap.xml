@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://idrettdesign.no/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
+  <url><loc>https://idrettdesign.no/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://idrettdesign.no/klubbmerke</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://idrettdesign.no/e-sport</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://idrettdesign.no/utovere</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://idrettdesign.no/hasle-loren</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

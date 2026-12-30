@@ -1,6 +1,6 @@
 // Lager worker.js: en Cloudflare Worker som serverer alle filene i denne mappen.
 // Kjøres av «npm run deploy» før wrangler laster opp.
-import { readdirSync, statSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, extname } from "node:path";
 
 const skip = new Set(["node_modules", ".wrangler", "build.mjs", "worker.js", "wrangler.jsonc", "package.json", "package-lock.json", ".gitignore", "README.md"]);
@@ -16,7 +16,9 @@ const files = [];
   }
 })(".");
 
-const imports = files.map((f, i) => `import f${i} from "./${f}";`).join("\n");
+// .js-filer bakes inn som tekst, ellers prøver wrangler å kjøre dem som moduler.
+const isJs = f => extname(f).toLowerCase() === ".js";
+const imports = files.map((f, i) => isJs(f) ? `const f${i} = ${JSON.stringify(readFileSync(f, "utf8"))};` : `import f${i} from "./${f}";`).join("\n");
 const table = files.map((f, i) => `  "/${f}": [f${i}, "${types[extname(f).toLowerCase()]}"],`).join("\n");
 
 writeFileSync("worker.js", `// Generert av build.mjs – ikke rediger.
